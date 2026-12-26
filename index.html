@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Зелёная волна</title>
-<meta name="description" content="Гонки на зелёных машинах под зелёный свет. Шесть машин, восемь трасс, работает без интернета.">
+<meta name="description" content="Гонки на зелёных машинах под зелёный свет. Двенадцать машин, двенадцать трасс, работает без интернета.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FF8A2A">
 <link rel="manifest" href="manifest.webmanifest">
@@ -62,11 +62,12 @@ body[data-s=race] [data-n=race]{display:block}
 #stage{flex:1 1 200px;min-height:110px;margin:-34px calc(var(--pad)*-1) -4px;touch-action:none;cursor:grab}
 #ck{margin:0;padding:9px 14px 11px;border-radius:16px;background:var(--paper);font-size:20px;text-align:center;position:relative}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#stats p{display:flex;gap:4px;margin:5px 0 0}#stats i{width:18px;height:18px;border:2.500px solid var(--ink);border-radius:50%;background:#C2611A}#stats .on{background:#2BDB63}
-#thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,1.2svh,10px)}#thumbs button{height:clamp(46px,8.1svh,68px);border-radius:18px;background:#FFC591;display:grid;place-items:center;overflow:hidden}#thumbs img{width:min(96px,86%);height:auto;display:block}#thumbs [aria-pressed=true]{background:var(--paper);box-shadow:0 0 0 5px var(--ink)}
+#thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.05svh,9px)}#thumbs button{height:clamp(35px,6.3svh,56px);border-radius:15px;background:#FFC591;display:grid;place-items:center;overflow:hidden}#thumbs img{width:auto;max-width:100%;height:clamp(35px,6.3svh,56px);object-fit:contain;display:block}#thumbs [aria-pressed=true]{background:var(--paper);box-shadow:0 0 0 4px var(--ink)}
 /* Трассы */
 [data-n=track]{gap:clamp(9px,1.6svh,14px)}[data-n=track] h1{font-size:min(28px,7.4vw);padding-top:4px}
-#cards{flex:1 1 0;display:grid;grid-template:repeat(4,minmax(0,1fr))/1fr 1fr;gap:clamp(9px,1.4svh,14px);min-height:0}#cards button{position:relative;max-height:170px;border-radius:20px;overflow:hidden;background:var(--ink)}#cards img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#cards [aria-pressed=true]{box-shadow:0 0 0 5px var(--ink)}.nm{position:absolute;left:7px;top:7px;max-width:calc(100% - 14px);padding:4px 9px 5px;border-radius:9px;background:var(--paper);font:900 min(14px,3.75vw)/1.15 'Dela Gothic One','GW Display','Arial Black',sans-serif;font-synthesis:none}
+#cards{--md:to bottom;--ma:0px;--mb:0px;flex:1 1 0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(68px,1fr);gap:clamp(8px,1.25svh,13px);min-height:0;margin:-6px;padding:6px;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;scroll-padding:26px;-webkit-mask-image:linear-gradient(var(--md),transparent,#000 var(--ma),#000 calc(100% - var(--mb)),transparent);mask-image:linear-gradient(var(--md),transparent,#000 var(--ma),#000 calc(100% - var(--mb)),transparent)}#cards::-webkit-scrollbar{display:none}
+#cards button{position:relative;max-height:170px;border-radius:20px;overflow:hidden;background:var(--ink);touch-action:inherit}#cards img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cards [aria-pressed=true]{box-shadow:0 0 0 5px var(--ink)}.nm{position:absolute;left:7px;top:7px;white-space:nowrap;padding:4px 9px 5px;border-radius:9px;background:var(--paper);font:900 min(14px,3.75vw)/1.15 'Dela Gothic One','GW Display','Arial Black',sans-serif;font-synthesis:none}
 .st{position:absolute;left:7px;bottom:7px;display:flex;gap:2px;padding:3px 7px;border-radius:16px;background:var(--ink)}.lp{position:absolute;right:7px;bottom:7px;width:28px;height:28px;border-radius:50%;border:4px solid var(--ink);background:var(--none)}#lost{margin:0;padding:8px 14px 10px;border-radius:14px;background:#F0402A;color:#fff;font-size:17px;text-align:center}#lost:not([hidden])~#help{display:none}[aria-pressed=true] .lp{background:var(--green);box-shadow:0 0 14px 2px rgba(43,219,99,.7)}
 #help{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 10px 18px;border-radius:20px;background:var(--paper);text-align:left;font-size:20px;font-weight:900;line-height:1.15}#help small{display:block;font-size:16px;font-weight:700}
 #help::after{content:'';flex:none;width:68px;height:38px;border-radius:19px;background:radial-gradient(circle,#8E80A8 14px,transparent 15px) -15px 0/68px 38px no-repeat var(--ink);transition:background-position .15s}#help[aria-checked=true]::after{background:radial-gradient(circle,#2BDB63 14px,transparent 15px) 15px 0/68px 38px no-repeat var(--ink)}
@@ -97,8 +98,8 @@ body[data-s=race] [data-n=race]{display:block}
 /* Телефон на боку */
 @media(orientation:landscape) and (max-height:620px){:root{--bar:clamp(82px,24svh,112px)}.scr{max-width:none}
 [data-n=title]{display:none;padding:18px 34px}body[data-s=title] [data-n=title]{display:flex;align-items:flex-end}.logo .a{font-size:min(9vw,13svh)}.logo .b{font-size:min(12vw,18svh)}[data-n=title] .tl,[data-n=finish] .tl{width:340px;align-self:flex-end}
-body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1fr auto/1fr minmax(300px,380px);gap:8px 18px;align-items:start}.top{grid-area:1/2}#ck{grid-area:2/2;font-size:17px;padding:6px 12px 8px}#stats{grid-area:3/2}#thumbs{grid-area:4/2;grid-template-columns:repeat(6,1fr);gap:6px}#thumbs button{height:44px;border-radius:12px}#thumbs [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}[data-n=garage] .tl{grid-area:5/2;margin:0}#stage{grid-area:1/1/6/2;margin:0;height:100%}#thumbs img{width:96%}
-#cards{grid-template:repeat(2,minmax(0,1fr))/repeat(4,1fr)}#cards button{max-height:none}[data-n=track]{display:none}body[data-s=track] [data-n=track]{display:grid;grid-template:auto 1fr auto/1fr 340px;gap:10px 18px}[data-n=track] h1,#cards{grid-column:1/3}#help{align-self:center}[data-n=track] .tl{margin:0}
+body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1fr auto/1fr minmax(300px,380px);gap:8px 18px;align-items:start}.top{grid-area:1/2}#ck{grid-area:2/2;font-size:17px;padding:6px 12px 8px}#stats{grid-area:3/2}#thumbs{grid-area:4/2;grid-template-columns:repeat(6,1fr);gap:6px}#thumbs button,#thumbs img{height:32px;border-radius:10px}#thumbs [aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}[data-n=garage] .tl{grid-area:5/2;margin:0}#stage{grid-area:1/1/6/2;margin:0;height:100%}
+#cards{--md:to right;grid-template:repeat(2,minmax(0,1fr))/none;grid-auto-flow:column;grid-auto-columns:max(23%,150px);overflow:auto hidden;touch-action:pan-x}#cards button{max-height:none}[data-n=track]{display:none}body[data-s=track] [data-n=track]{display:grid;grid-template:auto 1fr auto/1fr 340px;gap:10px 18px}[data-n=track] h1,#cards{grid-column:1/3}#help{align-self:center}[data-n=track] .tl{margin:0}
 #hn{order:1;margin:0 16px 0 auto;width:72px;height:72px}#pr_{order:2}#hint,#big{top:110px}#count{top:26svh}.hud{max-width:720px}#map{margin-top:7px}.p{width:120px}body[data-s=finish] [data-n=finish]{align-items:flex-start;padding-left:34px}#fp{text-align:left}}
 @media(prefers-reduced-motion:reduce){.p.lit,#fs .on,#vig.on{animation:none}#big.on{animation:calm 1.700s}@keyframes calm{0%,85%{opacity:1}100%{opacity:0}}}
 /* Хранение в телефоне и установка на экран */
@@ -166,18 +167,28 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
   const BASE = 24;                        // обычная скорость, м/с
   const cl = (x, a, b) => x < a ? a : x > b ? b : x;
 
-  // Шесть машин. stat: скорость, манёвр, сила (из 5)
+  // Машины. stat: скорость, манёвр, сила (из 5)
   const CARS = [null,
     { id: 1, name: 'Горошек',  type: 'Малолитражка',   skill: 'Быстрее всех меняет полосу', stat: [3, 5, 1], len: 2.9, turn: .20, top: 1.00, loss: .52 },
     { id: 2, name: 'Ящерица',  type: 'Гоночный болид', skill: 'Быстрее всех на прямой',     stat: [5, 3, 1], len: 4.2, turn: .32, top: 1.00, loss: .52 },
     { id: 3, name: 'Кактус',   type: 'Внедорожник',    skill: 'Не вязнет в снегу и песке',  stat: [3, 3, 3], len: 3.4, turn: .32, top: 1.00, loss: .68 },
     { id: 4, name: 'Огурец',   type: 'Автобус',        skill: 'Его трудно обогнать',        stat: [2, 3, 4], len: 4.2, turn: .34, top: .985, loss: .78 },
     { id: 5, name: 'Лягушка',  type: 'Монстр-трак',    skill: 'Перепрыгивает преграды',     stat: [3, 2, 4], len: 3.8, turn: .40, top: 1.00, loss: .78 },
-    { id: 6, name: 'Крокодил', type: 'Самосвал',       skill: 'Расталкивает преграды',      stat: [2, 2, 5], len: 4.4, turn: .42, top: .985, loss: 1 }
+    { id: 6, name: 'Крокодил', type: 'Самосвал',       skill: 'Расталкивает преграды',      stat: [2, 2, 5], len: 4.4, turn: .42, top: .985, loss: 1 },
+    { id: 7, name: 'Кузнечик',  type: 'Мотоцикл',          skill: 'Проскакивает между машинами', stat: [4, 4, 1], len: 2.5, turn: .24, top: 1.00, loss: .52 },
+    { id: 8, name: 'Дракон',    type: 'Пожарная машина',   skill: 'Тушит красный сигнал водой',     stat: [3, 2, 4], len: 4.5, turn: .38, top: .98,  loss: .80 },
+    { id: 9, name: 'Фисташка',  type: 'Фургон мороженого', skill: 'Угощает соперников мороженым',   stat: [2, 4, 3], len: 3.7, turn: .30, top: .985, loss: .72 },
+    { id: 10, name: 'Динозавр', type: 'Экскаватор',        skill: 'Съедает преграды и ускоряется',  stat: [2, 2, 5], len: 4.3, turn: .42, top: .98,  loss: 1 },
+    { id: 11, name: 'Арбуз',    type: 'Бетономешалка',     skill: 'Без ошибок едет всё быстрее',    stat: [3, 2, 5], len: 4.6, turn: .42, top: .97,  loss: .90 },
+    { id: 12, name: 'Изумруд',  type: 'Суперкар',          skill: 'Его волна длится дольше',        stat: [5, 4, 1], len: 4.2, turn: .27, top: 1.01, loss: .52 }
   ];
 
+  // Кому преграды не мешают: Лягушка прыгает, Крокодил расталкивает, Динозавр съедает
+  const tough = d => d.id === 5 || d.id === 6 || d.id === 10;
+
   // Трассы. two: доля ворот с двумя зелёными, sw: доля ворот, которые переключаются на подъезде.
-  // Особенности: fall — падающие камни, flow — попутные течения, hole — разрывы дороги с трамплинами, roll — мяч выкатывается на дорогу
+  // Особенности: fall — падающие камни, flow — попутные течения, hole — разрывы дороги с трамплинами, roll — мяч выкатывается на дорогу,
+  // spring — гейзеры и батуты: подбрасывают машину и ускоряют её
   const TRACKS = [null,
     { id: 1, name: 'Зимний город', len: 1480, gap: 78, two: .55, sw: 0,   obs: .75, ramp: 0,   patch: .45, g: 24, soft: 'снег' },
     { id: 2, name: 'Каньон',       len: 1560, gap: 74, two: .34, sw: 0,   obs: 1.0, ramp: .16, patch: .40, g: 24, soft: 'песок' },
@@ -186,7 +197,11 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
     { id: 5, name: 'Подводный мир',   len: 1560, gap: 76, two: .45, sw: 0,   obs: .90, ramp: .22, patch: .30, g: 11, soft: 'ил', flow: .55 },
     { id: 6, name: 'Осенний лес',     len: 1520, gap: 76, two: .48, sw: .12, obs: .95, ramp: .14, patch: .48, g: 24, soft: 'листья' },
     { id: 7, name: 'Над облаками',    len: 1640, gap: 80, two: .42, sw: .18, obs: .72, ramp: .08, patch: .20, g: 15, soft: 'облако', hole: .36 },
-    { id: 8, name: 'Детская комната', len: 1520, gap: 74, two: .42, sw: .15, obs: 1.0, ramp: .22, patch: .24, g: 22, soft: 'пластилин', roll: .45 }
+    { id: 8, name: 'Детская комната', len: 1520, gap: 74, two: .42, sw: .15, obs: 1.0, ramp: .22, patch: .24, g: 22, soft: 'пластилин', roll: .45 },
+    { id: 9, name: 'Долина динозавров', len: 1560, gap: 76, two: .42, sw: .10, obs: .95, ramp: .06, patch: .30, g: 22, soft: 'смола', spring: .42, roll: .34 },
+    { id: 10, name: 'Страна сладостей', len: 1540, gap: 75, two: .46, sw: .12, obs: 1.0, ramp: 0, patch: .32, g: 19, soft: 'карамель', spring: .46, roll: .32 },
+    { id: 11, name: 'Остров пиратов',   len: 1580, gap: 78, two: .42, sw: .06, obs: .95, ramp: .12, patch: .28, g: 23, soft: 'песок', fall: .58, hole: .15 },
+    { id: 12, name: 'Ночной город',     len: 1600, gap: 73, two: .26, sw: .46, obs: 1.0, ramp: .12, patch: .22, g: 24, soft: 'лужа', flow: .44, roll: .34 }
   ];
 
   function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -196,18 +211,18 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       this.T = TRACKS[o.track]; this.len = o.len || this.T.len; this.assist = !!o.assist; this.easy = !!o.easy; this.R = rng(o.seed || 1);
       this.t = 0; this.go = false; this.done = false; this.ev = []; this.gates = []; this.obs = []; this.place = 0; this.finished = 0;
       this.build();
-      // Старт: игрок в середине второго ряда, вокруг пять остальных машин
-      const rest = [1, 2, 3, 4, 5, 6].filter(k => k !== o.car);
-      for (let i = rest.length - 1; i > 0; i--) { const j = this.R() * (i + 1) | 0; [rest[i], rest[j]] = [rest[j], rest[i]]; }
+      // Старт: игрок в середине второго ряда, вокруг пять соперников, выбранных из остальных машин
+      const rest = CARS.slice(1).map(d => d.id).filter(k => k !== o.car);
+      for (let i = rest.length - 1; i > 0; i--) { const j = this.R() * (i + 1) | 0; [rest[i], rest[j]] = [rest[j], rest[i]]; } rest.length = 5;
       const spot = [[0, 7.6], [1, 7.6], [2, 7.6], [0, 0], [2, 0]];
       const pace = [1.135, 1.075, 1.02, .975, .935].map(p => p + (this.T.id === 3 ? .04 : 0)), luck = [.86, .80, .72, .64, .56];
       const order = [0, 1, 2, 3, 4]; for (let i = 4; i > 0; i--) { const j = this.R() * (i + 1) | 0; [order[i], order[j]] = [order[j], order[i]]; }
       this.me = this.mk(o.car, 1, 0);
       this.cars = [this.me].concat(rest.map((c, i) => Object.assign(this.mk(c, spot[i][0], spot[i][1]), { ai: true, pace: pace[order[i]], luck: luck[order[i]], rk: order[i], ph: this.R() * 6.28 })));
-      this.chain = 0; this.best = 0; this.greens = 0; this.reds = 0; this.charge = 0; this.wave = 0; this.waveMax = 5; this.idle = 9; this.touch = 0; this.hornT = 0; this.straight = 0;
+      this.chain = 0; this.best = 0; this.greens = 0; this.reds = 0; this.charge = 0; this.wave = 0; this.waveMax = o.car === 12 ? 7.5 : 5; this.tank = 1; this.cone = 3; this.mom = 0; this.idle = 9; this.touch = 0; this.hornT = 0; this.straight = 0;
       this.place = this.rank();
     }
-    mk(c, lane, z) { return { c, d: CARS[c], lane, x: X[lane], z, y: 0, vy: 0, v: 0, vx: 0, boost: 0, slow: 0, hit: 0, soft: 0, gi: 0, oi: 0, hop: 0, yield: 0, plan: -1, fin: 0, air: false }; }
+    mk(c, lane, z) { return { c, d: CARS[c], lane, x: X[lane], z, y: 0, vy: 0, v: 0, vx: 0, boost: 0, slow: 0, hit: 0, soft: 0, gi: 0, oi: 0, hop: 0, yield: 0, plan: -1, fin: 0, air: false, side: 0, act: 0, treat: 0 }; }
 
     // Ворота и препятствия
     build() {
@@ -236,6 +251,7 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       if (T.hole && this.gates.length > 2 && R() < T.hole) { this.obs.push({ kind: 'gap', lane: 1, z: a + (b - a) * .42, len: 9, v: 0, r: R(), used: 0 }); return; }
       let n = (R() < T.obs ? 1 : 0) + (R() < T.obs - .45 ? 1 : 0); if (!n) return;
       if (R() < T.ramp) { this.obs.push({ kind: 'ramp', lane: R() * 3 | 0, z: a + (b - a) * .35, used: 0 }); n--; a = b - 4; }
+      if (T.spring && R() < T.spring) { this.obs.push({ kind: 'spring', lane: R() * 3 | 0, z: a + (b - a) * .30, r: R(), used: 0 }); n = Math.min(n, 1); a += (b - a) * .55; }
       let used = -1;
       for (let i = 0; i < n; i++) {
         const z = n === 1 ? a + (b - a) * R() : a + (b - a) * (i ? .95 : .1);
@@ -256,8 +272,10 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       if (this.hornT > 0) return false; this.hornT = .45; this.emit('horn');
       const m = this.me; let n = 0;
       for (const r of this.cars) if (r.ai && Math.abs(r.x - m.x) < 1.3 && r.z > m.z && r.z - m.z < 20) { this.aside(r); n++; }
-      return n;
+      if (m.c === 9 && this.cone <= 0) this.serve(); return n;
     }
+    // Фисташка угощает соперников впереди: они притормаживают и едят мороженое
+    serve() { const m = this.me, L = this.cars.filter(r => r.ai && !r.fin && r.z - m.z > 3 && r.z - m.z < 26).sort((a, b) => a.z - b.z).slice(0, 3); if (!L.length) return; this.cone = 6.5; for (const r of L) r.treat = 2.6; this.emit('treat', L); }
     // Соперник уступает полосу
     aside(r) {
       if (r.yield > .3) return; const opt = [r.lane - 1, r.lane + 1].filter(l => l >= 0 && l < 3 && !this.blocked(l, r.z - 5, r.z + 12, r));
@@ -274,14 +292,14 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       this.idle += dt; if (!this.assist || this.idle < .9 || this.me.air) return;
       const m = this.me, v = Math.max(m.v, 12); let want = -1; if (this.hg !== m.gi) { this.hg = m.gi; this.hok = this.R() < .80; } if (!this.hok) return;
       const g = this.gates[m.gi]; if (g && (g.z - m.z) / v < 1.55) { const s = g.state === 1 ? g.next : g.sig; if (!s[m.lane]) { for (const k of [m.lane - 1, m.lane + 1, m.lane - 2, m.lane + 2]) if (k >= 0 && k < 3 && s[k]) { want = k; break; } } else want = m.lane; }
-      const near = o => !o.used && o.lane === m.lane && o.z > m.z && (o.z - m.z) / v < .95 && (o.kind === 'block' ? m.c < 5 : o.kind === 'patch' && m.c !== 3);
-      if (want < 0 && this.obs.some(near)) { const free = [1, 0, 2].filter(l => Math.abs(l - m.lane) === 1 && !this.obs.some(o => !o.used && o.kind !== 'ramp' && o.lane === l && Math.abs(o.z - m.z) < v * 1.1 && o.z > m.z - 3)); if (free.length) want = free[0]; }
+      const near = o => !o.used && o.lane === m.lane && o.z > m.z && (o.z - m.z) / v < .95 && (o.kind === 'block' ? !tough(m.d) : o.kind === 'patch' && m.c !== 3);
+      if (want < 0 && this.obs.some(near)) { const free = [1, 0, 2].filter(l => Math.abs(l - m.lane) === 1 && !this.obs.some(o => !o.used && o.kind !== 'ramp' && o.kind !== 'spring' && o.lane === l && Math.abs(o.z - m.z) < v * 1.1 && o.z > m.z - 3)); if (free.length) want = free[0]; }
       if (want >= 0 && want !== m.lane) { m.lane += Math.sign(want - m.lane); this.idle = .55; this.straight = 0; this.emit('turn', 0); }
     }
 
     step(dt) {
       if (!this.go) return; this.t += dt; this.hornT -= dt; const m = this.me;
-      if (!this.done) this.help(dt);
+      if (!this.done) { this.help(dt); this.skill(dt); }
       for (const c of this.cars) this.drive(c, dt);
       this.contacts(dt);
       if (this.wave > 0) { this.wave -= dt; if (this.wave <= 0) { this.wave = 0; this.charge = 0; this.emit('waveEnd'); } }
@@ -292,14 +310,27 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       }
     }
 
+    // Особенности машин, которые работают сами
+    skill(dt) {
+      const m = this.me, g = this.gates[m.gi];
+      if (m.c === 8 && g && this.tank >= 1 && g.state !== 1 && !g.wet) { // Дракон тушит красный сигнал своей полосы
+        const d = g.z - m.z, l = m.lane; if (d < m.v * .85 && d > 7 && !g.sig[l] && Math.abs(X[l] - m.x) < .9) { g.wet = .30; g.wl = l; this.tank = 0; this.emit('water', { g, l }); }
+      }
+      if (g && g.wet > 0) { g.wet -= dt; if (g.wet <= 0) { g.wet = -1; g.sig = g.sig.slice(); g.sig[g.wl] = 1; this.emit('doused', { g, l: g.wl }); } }
+      if (m.c === 9) { this.cone -= dt; if (this.cone < -2.4) { this.cone = 0; this.serve(); } }
+      if (m.c === 11) this.mom = Math.min(1, this.mom + dt / 13);
+      // Кузнечик объезжает машину, не покидая своей полосы
+      if (m.c === 7) { let w = 0; for (const r of this.cars) if (r.ai) { const d = r.z - m.z; if (Math.abs(r.lane - m.lane) < 1 && Math.abs(r.x - X[m.lane]) < 1.6 && d < 9 && d > -4.4) { w = m.lane === 0 ? -1 : m.lane === 2 ? 1 : m.side ? Math.sign(m.side) : r.c & 1 ? 1 : -1; r.side = -w * .42; } else if (r.side) r.side = 0; } m.side = w * .96; }
+    }
+
     drive(c, dt) {
       const me = c === this.me, T = this.T, d = c.d; let f = d.top;
       if (c.ai) this.think(c, dt);
-      for (const k of ['boost', 'slow', 'hit', 'yield']) if (c[k] > 0) c[k] = Math.max(0, c[k] - dt);
-      c.hop = Math.max(0, c.hop - dt * 2.2);
+      for (const k of ['boost', 'slow', 'hit', 'yield', 'treat']) if (c[k] > 0) c[k] = Math.max(0, c[k] - dt);
+      c.hop = Math.max(0, c.hop - dt * 2.2); if (c.act > 0) { c.act += dt / .62; if (c.act >= 1) c.act = 0; }
       // Целевая скорость
       if (me) {
-        if (d.id === 2) { this.straight += dt; f *= 1 + .07 * cl((this.straight - 1.0) / 1.2, 0, 1); }
+        if (d.id === 2) { this.straight += dt; f *= 1 + .07 * cl((this.straight - 1.0) / 1.2, 0, 1); } else if (d.id === 11) f *= 1 + .10 * this.mom;
         if (this.wave > 0) f *= 1.52; else if (c.boost > 0) f *= 1 + .30 * cl(c.boost / .5, 0, 1);
       } else {
         // Соперники держатся рядом с игроком, а к финишу расходятся по своей средней скорости
@@ -309,12 +340,12 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
         if (m.c === 4 && !this.done && c.z < m.z && m.z - c.z < 11) { c.bt = (c.bt || 0) + dt; if (c.bt < 1.6 && Math.abs(c.x - m.x) < 2.7) f = Math.min(f, m.v / BASE * .985); } else c.bt = Math.max(0, (c.bt || 0) - dt * .15);
       }
       if (c.slow > 0) f *= c.ai ? .78 : .55; if (c.hit > 0) f *= d.loss; if (c.soft > 0 && !c.air) f *= .70;
-      if (c.push > 0) { f *= 1.25; c.push -= dt; }
+      if (c.treat > 0) f *= .74; if (c.push > 0) { f *= 1.25; c.push -= dt; }
       if (this.done && me) f = .62; if (c.fin && c.ai) f *= .62;
       const vt = BASE * f; c.v += cl(vt - c.v, -34 * dt, (me && this.wave > 0 ? 34 : 15) * dt); c.z += c.v * dt;
       if (c.ai && !c.fin && c.z >= this.len) c.fin = ++this.finished;
       // Перестроение
-      const dx = X[c.lane] - c.x, sp = LANE / (d.turn * (c.ai ? 1.5 : 1)), want = cl(dx * 9, -sp, sp); c.vx += cl(want - c.vx, -sp * 9 * dt, sp * 9 * dt); if (Math.abs(dx) < .004 && Math.abs(c.vx) < .1) { c.x = X[c.lane]; c.vx = 0; } else c.x += c.vx * dt;
+      const dx = X[c.lane] + c.side - c.x, sp = LANE / (d.turn * (c.ai ? 1.5 : 1)), want = cl(dx * 9, -sp, sp); c.vx += cl(want - c.vx, -sp * 9 * dt, sp * 9 * dt); if (Math.abs(dx) < .004 && Math.abs(c.vx) < .1) { c.x = X[c.lane] + c.side; c.vx = 0; } else c.x += c.vx * dt;
       // Прыжок
       if (c.air) { c.vy -= T.g * dt; c.y += c.vy * dt; if (c.y <= 0) { c.y = 0; c.vy = 0; c.air = false; if (me) this.emit('land'); } }
       this.passObs(c, me); this.passGates(c, me);
@@ -333,12 +364,14 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
         if (o.kind === 'patch') { if (Math.abs(dz) < 3 + reach * .6 && !c.air && c.d.id !== 3 && !(me && this.wave > 0)) { if (me && c.soft <= 0) this.emit('patch'); c.soft = .12; } }
         else if (o.kind === 'flow') { if (dz < 0 && dz > -o.len && !c.air) { c.boost = Math.max(c.boost, .9); if (me && !o.me) { o.me = 1; this.emit('flow', o); } } }
         else if (o.kind === 'ramp') { if (dz < reach + .4 && dz > -1.5 && !c.air && o['r' + c.c] !== 1) { o['r' + c.c] = 1; this.jump(c, this.T.id === 3 ? 2.5 : 1.7, me, true); } }
+        else if (o.kind === 'spring') { if (Math.abs(dz) < 1.3 + reach * .5 && !c.air && o['r' + c.c] !== 1) { o['r' + c.c] = 1; o.at = this.t; this.jump(c, 3.0, me, true); c.boost = Math.max(c.boost, 1.2); if (me) this.emit('spring', o); } }
         else if (o.kind === 'block') {
+          if (c.d.id === 10 && dz > 0 && dz < reach + c.v * .20 && !c.act && !c.air) { c.act = .001; if (me) this.emit('bite'); }
           if (c.d.id === 5 && dz > 0 && dz < c.v * .30 + 1.2 && !c.air) this.jump(c, this.T.id === 3 ? 1.3 : 1.55, me, false);
           if (dz < reach + .55 && dz > -reach - .3 && c.y < .75) {
-            o.used = 1; o.by = c; o.at = this.t; const free = c.d.id === 6 || (me && this.wave > 0);
+            o.used = 1; o.by = c; o.at = this.t; const eat = c.d.id === 10, free = c.d.id === 6 || eat || (me && this.wave > 0); if (eat) { o.eat = 1; c.boost = Math.max(c.boost, 1.1); }
             if (!free) { c.hit = c.ai ? .45 : .85; c.v *= c.d.loss; }
-            if (me) this.emit(free ? 'smash' : 'hit', o);
+            if (me) { if (!free) this.mom *= .3; this.emit(eat ? 'eat' : free ? 'smash' : 'hit', o); }
           }
         }
       }
@@ -347,13 +380,13 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       const g = this.gates[c.gi]; if (!g) return; const dz = g.z - c.z;
       if (me && g.next) { if (g.state === 0 && dz < 52) { g.state = 1; g.tm = this.t; this.emit('blink', g); } else if (g.state === 1 && dz < 34) { g.state = 2; g.sig = g.next; this.emit('switch', g); } }
       if (dz > 0) return; c.gi++;
-      const l = cl(Math.round(c.x / LANE) + 1, 0, 2), ok = g.sig[l];
+      const l = cl(Math.round(c.x / LANE) + 1, 0, 2), ok = g.sig[l], m_ = c.c;
       if (!me) { if (ok) c.boost = 1.4; else c.slow = .5; return; }
       if (ok) {
-        this.chain++; this.greens++; this.best = Math.max(this.best, this.chain); c.boost = 1.7; c.slow = 0;
-        if (this.wave > 0) { this.wave = Math.min(this.waveMax, this.wave + 1.1); this.emit('green', { n: 4, g, l }); }
+        this.chain++; this.greens++; this.tank = Math.min(1, this.tank + .21); this.best = Math.max(this.best, this.chain); c.boost = 1.7; c.slow = 0;
+        if (this.wave > 0) { this.wave = Math.min(this.waveMax, this.wave + (m_ === 12 ? 1.8 : 1.1)); this.emit('green', { n: 4, g, l }); }
         else { this.charge++; this.emit('green', { n: this.charge, g, l }); if (this.charge >= 3) { this.charge = 3; this.wave = this.waveMax; this.emit('wave'); } }
-      } else { const had = this.wave > 0; this.chain = 0; this.charge = 0; this.wave = 0; this.reds++; c.slow = .95; c.boost = 0; if (had) this.emit('waveEnd'); this.emit('red', { g, l }); }
+      } else { const had = this.wave > 0; this.mom *= .4; this.chain = 0; this.charge = 0; this.wave = 0; this.reds++; c.slow = .95; c.boost = 0; if (had) this.emit('waveEnd'); this.emit('red', { g, l }); }
     }
 
     // Соперники: выбирают полосу, объезжают препятствия и друг друга
@@ -363,13 +396,13 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
       if (c.lane === m.lane && c.z > m.z && c.z - m.z < 13 && m.v > c.v + 1.2) { c.wait = (c.wait || 0) + dt; if (c.wait > .22 + c.luck * .25) { c.wait = 0; this.aside(c); c.hop = 0; c.yield = 1.1; return; } } else c.wait = 0;
       if (g && c.plan !== c.gi && g.z - c.z < 40) { c.plan = c.gi; const s = g.next || g.sig; let l = c.lane; if (!s[l] && this.R() < c.luck) { const o = [l - 1, l + 1, l - 2, l + 2].filter(k => k >= 0 && k < 3 && s[k]); if (o.length) l = o[0]; } c.aim = l; }
       let to = c.plan === c.gi && c.aim != null ? c.aim : c.lane;
-      if (c.d.id < 5) for (let i = c.oi; i < this.obs.length; i++) { const o = this.obs[i]; if (o.z - c.z > v * .9) break; if (o.kind === 'block' && !o.used && o.lane === to && o.z > c.z - 1) { const f = [to - 1, to + 1].filter(l => l >= 0 && l < 3 && !this.blocked(l, c.z - 4, c.z + v * .9, c)); if (f.length) to = f[0]; } }
+      if (!tough(c.d)) for (let i = c.oi; i < this.obs.length; i++) { const o = this.obs[i]; if (o.z - c.z > v * .9) break; if (o.kind === 'block' && !o.used && o.lane === to && o.z > c.z - 1) { const f = [to - 1, to + 1].filter(l => l >= 0 && l < 3 && !this.blocked(l, c.z - 4, c.z + v * .9, c)); if (f.length) to = f[0]; } }
       c.cool = (c.cool || 0) - dt; if (to !== c.lane && c.cool <= 0) { const n = c.lane + Math.sign(to - c.lane); if (!this.cars.some(r => r !== c && Math.abs(X[n] - r.x) < 1.5 && Math.abs(r.z - c.z) < (r.d.len + c.d.len) / 2 + .8)) { c.lane = n; c.cool = .5; } }
     }
     contacts(dt) {
       const m = this.me, a = this.cars; let hit = null;
       for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) {
-        let p = a[i], q = a[j]; if (Math.abs(p.x - q.x) > 1.6 || Math.abs(p.y - q.y) > 1.2) continue; if (p.z > q.z) { const t = p; p = q; q = t; }   // p сзади, q впереди
+        let p = a[i], q = a[j]; if (m.c === 7 && i === 0) continue; if (Math.abs(p.x - q.x) > 1.6 || Math.abs(p.y - q.y) > 1.2) continue; if (p.z > q.z) { const t = p; p = q; q = t; }   // p сзади, q впереди
         const need = (p.d.len + q.d.len) / 2 + .25, gap = q.z - p.z; if (gap > need + 5) continue;
         const over = need - gap;
         if (p.ai && gap < need + 3.2) { p.v = Math.min(p.v, q.v + Math.max(0, gap - need) * 1.5); if (!p.cool || p.cool <= 0) { const o = [p.lane - 1, p.lane + 1].filter(l => l >= 0 && l < 3 && !this.blocked(l, p.z - 5, p.z + 14, p)); if (o.length) { p.lane = o[0]; p.cool = 1.1; } } }
@@ -382,7 +415,7 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
     }
     take() { const e = this.ev; this.ev = []; return e; }
   }
-  root.GW = Object.assign(root.GW || {}, { LANE, X, BASE, CARS, TRACKS, Race, rng });
+  root.GW = Object.assign(root.GW || {}, { LANE, X, BASE, CARS, TRACKS, Race, rng, tough });
 })(typeof window === 'undefined' ? globalThis : window);
 </script>
 <script>
@@ -397,7 +430,14 @@ body[data-s=garage] [data-n=garage]{display:grid;grid-template:auto auto auto 1f
     [0xA9809C, 0, 0, 0], [0xE6C3F0, 0, 0, 0], [0xFF9CC4, 0, 0, 10], [0xFFFFFF, .5, 0, 0], [0xA8713F, 0, 0, 0], [0xFFC233, .9, .12, 2], [0xF2D2A0, .2, 0, 13], [0xE8402E, .5, 0, 2], [0x2F6BE8, .5, 0, 2], [0xFFB41E, .5, 0, 2],
     [0x8E4FE0, .5, 0, 2], [0xE8402E, .6, 0, 2], [0xE9BE86, 0, 0, 13], [0xFBF3E2, 0, 0, 0], [0x2F6FE6, .3, 0, 2], [0xFFCB1F, .7, 0, 2], [0xB87443, 0, 0, 0], [0xF0D2A4, 0, 0, 0], [0xE63C2B, .5, 0, 2], [0x2F6FE6, .5, 0, 2],
     [0xFFC227, .5, 0, 2], [0x8A50DC, .5, 0, 2], [0xFFFFFF, .5, 0, 0], [0xFFFFFF, .5, 0, 0], [0xFFFFFF, .3, 0, 0], [0xFFA6E0, .4, .45, 0], [0x3F6FB8, .4, 0, 0], [0xE4ECF6, .3, 0, 0], [0xF0452A, .5, 0, 0], [0xFFFFFF, .8, 0, 0],
-    [0x14101C, .9, 0, 2], [0xFFD9B8, 0, 0, 0], [0xB9BCC8, .9, 0, 2], [0xFFF3DC, 0, 0, 0]];
+    [0x14101C, .9, 0, 2], [0xFFD9B8, 0, 0, 0], [0xB9BCC8, .9, 0, 2], [0xFFF3DC, 0, 0, 0],
+    // geo/more2.h: Долина динозавров, Страна сладостей, Остров пиратов, Ночной город
+    [0x2F86A6, 0, 0, 10], [0xB0487F, 0, 0, 10], [0xF3E6CE, 0, 0, 0], [0x6C86D8, .1, 0, 17], [0xE58A3C, .1, 0, 17], [0x9A62C9, .1, 0, 17], [0xC9403A, .1, 0, 17], [0xF6D9A8, 0, 0, 0], [0xFFB347, .2, 0, 0], [0xFFF3DC, .3, 0, 18],
+    [0x8A5A44, 0, 0, 0], [0xE9C46A, .2, 0, 0], [0xFFF8E6, .3, 0, 0], [0xFF8FB8, .5, 0, 2], [0xFFF1D6, .4, 0, 2], [0x5B2A1A, .8, 0, 2], [0x9A5A34, .5, 0, 2], [0xC98442, 0, 0, 0], [0xF0324B, .9, 0, 2], [0xF0324B, .9, 0, 2],
+    [0xFF9CC4, .5, 0, 23], [0xFF4F7A, 1, .12, 24], [0xE9B064, .1, 0, 0], [0xFFB5DC, 0, 0, 25], [0xB79AF0, .2, 0, 0], [0xF0324B, .8, 0, 21], [0xB9AEC6, 0, 0, 0], [0xA9713F, 0, 0, 13], [0xFFF6E4, 0, 0, 0], [0x1D1826, .3, 0, 2],
+    [0xD9B77A, 0, 0, 0], [0xF0402A, .3, 0, 26], [0x2A8FA8, 0, 0, 10], [0xE8402E, .2, 0, 0], [0x2F6BE8, .2, 0, 0], [0xFFC21F, .2, 0, 0], [0x2A2636, 1, 0, 2], [0x232A5C, .3, 0, 15], [0xFF4FD0, 0, 1.3, 1], [0x596089, .8, 0, 2],
+    [0xFFC21F, .9, 0, 2], [0xFFF8EE, .5, 0, 28], [0xFFD9A0, 0, 1, 20], [0x6E6A92, 0, 0, 0], [0x120E1A, .9, 0, 2], [0xB8323E, .4, 0, 0], [0x5B2A1A, .9, 0, 14], [0xFFD27A, 0, 1.2, 1], [0x16131C, .2, 0, 0], [0xFFE3B0, 0, 0, 29],
+    [0xFFC233, 1, 0, 2], [0xF3D9A0, 0, 0, 0]];
   const linc = h => [16, 8, 0].map(s => { const c = (h >> s & 255) / 255; return (c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)).toFixed(3); });
   const arr = (n, a) => `const vec2 ${n}[${a.length}]=vec2[${a.length}](${a.map(p => `vec2(${p[0].toFixed(3)},${p[1].toFixed(3)})`).join(',')});\n`;
 
@@ -414,7 +454,7 @@ vec3 sky(vec3 r){float y=r.y;if(uW>3)return sk4(y);
  if(uW==2){vec3 a=mix(vec3(1.,.761,.479),vec3(1.,.434,.195),smoothstep(0.,.20,y));return mix(a,vec3(.871,.162,.195),smoothstep(.15,.6,y));}
  return mix(vec3(.044,.023,.133),vec3(.006,.004,.023),smoothstep(0.,.45,y));}
 vec3 fogc(vec3 rd){return uW>3?mix(uSk[0],uSk[1],smoothstep(0.,uSe.x,rd.y)):uW==1?mix(vec3(1.,.468,.366),vec3(.397,.198,.672),smoothstep(0.,.16,rd.y)):uW==2?vec3(1.,.546,.262):vec3(.023,.014,.08);}
-void strat(out vec3 a,out vec3 b){if(uW==3){a=vec3(.323,.279,.479);b=vec3(.202,.168,.352);}else if(uW==4){a=vec3(.120,.066,.092);b=vec3(.052,.030,.050);}else if(uW==5){a=vec3(.255,.215,.420);b=vec3(.150,.135,.330);}else if(uW==6){a=vec3(.400,.350,.340);b=vec3(.270,.235,.250);}else{a=vec3(.888,.174,.042);b=vec3(.584,.056,.044);}}
+void strat(out vec3 a,out vec3 b){if(uW==3){a=vec3(.323,.279,.479);b=vec3(.202,.168,.352);}else if(uW==4){a=vec3(.120,.066,.092);b=vec3(.052,.030,.050);}else if(uW==5){a=vec3(.255,.215,.420);b=vec3(.150,.135,.330);}else if(uW==6){a=vec3(.400,.350,.340);b=vec3(.270,.235,.250);}else if(uW==9){a=vec3(.640,.300,.225);b=vec3(.400,.150,.150);}else if(uW==11){a=vec3(.560,.440,.420);b=vec3(.380,.285,.320);}else if(uW==12){a=vec3(.120,.105,.240);b=vec3(.075,.065,.165);}else{a=vec3(.888,.174,.042);b=vec3(.584,.056,.044);}}
 vec3 og(vec3 c){c=max(c,0.);c=mix(c,.72+.28*(1.-exp(-(c-.72)/.28)),step(.72,c));return mix(c*12.92,1.055*pow(c,vec3(.41667))-.055,step(.0031308,c));}
 vec4 fin(vec3 c,vec3 em,vec3 rd,float t,float k){float f=uW==0?0.:(1.-exp(-pow(t/uFD,1.5)))*k;return vec4(og(mix(c,fogc(rd),f)+em*(1.-f*.35)),1.);}
 float cau(vec2 p){float t=uTime*.8;vec2 q=p+.6*vec2(sin(p.y*1.3+t),cos(p.x*1.1-t*.9));q+=.4*vec2(sin(q.y*2.3-t*1.2),cos(q.x*2.1+t*.7));float a=abs(sin(q.x*1.25)+sin(q.y*1.35))*.5;a=1.-min(a,1.);a*=a;return a*a*a;}
@@ -442,12 +482,15 @@ const vec3 INK=vec3(.018,.010,.035),PAPER=vec3(.95,.93,.90),DARK=vec3(.018,.013,
 `;
   const carHead = (B, G) => arr('B', B) + arr('G', G) + `
 float poly(vec2 p){float d=1e9,s=1.;for(int i=0,j=${B.length - 1};i<${B.length};j=i++){vec2 e=B[j]-B[i],w=p-B[i],b=w-e*clamp(dot(w,e)/dot(e,e),0.,1.);d=min(d,dot(b,b));bvec3 c=bvec3(p.y>=B[i].y,p.y<B[j].y,e.x*w.y>e.y*w.x);if(all(c)||all(not(c)))s=-s;}return s*sqrt(d);}
-float dig(vec2 p){float d=9.;for(int i=0;i<${G.length - 1};i++){vec2 e=G[i+1]-G[i],w=p-G[i];d=min(d,length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.)));}return d-.095;}
+float dig(vec2 p){float d=9.;for(int i=0;i<${G.length - 1};i++){${G.some(p => p[0] > 5) ? 'if(max(G[i].x,G[i+1].x)>5.)continue;' : ''}vec2 e=G[i+1]-G[i],w=p-G[i];d=min(d,length(w-e*clamp(dot(w,e)/dot(e,e),0.,1.)));}return d-.095;}
 void rnd(inout vec3 al,vec2 p,float R){float c=ed(length(p)-R);if(c>0.){float s=R*1.15;al=mix(al,mix(PAPER,INK,ed(dig(p/s)*s)),c);}}
 void glass(inout vec3 al,inout float gl,inout float rf,float w,vec3 l,vec3 n){float c=ed(w);if(c<=0.)return;float u=(abs(n.x)>.6?l.z*sign(n.x):l.x*(n.z>0.?-1.:1.))+l.y*.55,k=fract(u/.62);vec3 g=(k>.20&&k<.40)||(k>.47&&k<.54)?vec3(.075,.085,.19):vec3(.020,.022,.060);g*=mix(.2,1.,smoothstep(0.,.03,-w));al=mix(al,g,c);gl=mix(gl,.55,c);rf=mix(rf,.08,c);}
 void dark(inout vec3 al,inout float gl,float w){float c=ed(w);al=mix(al,DARK,c);gl=mix(gl,.1,c);}
 `;
-  const DIG = [null, [[-.16, .28], [.06, .5], [.06, -.5]], [[-.27, .27], [-.12, .48], [.12, .48], [.27, .27], [.18, .02], [-.27, -.48], [.29, -.48]], [[-.25, .48], [.25, .48], [-.02, .10], [.20, .02], [.28, -.20], [.12, -.46], [-.25, -.42]], [[.15, -.5], [.15, .5], [-.30, -.18], [.32, -.18]], [[.25, .48], [-.19, .48], [-.23, .07], [.08, .12], [.27, -.12], [.18, -.42], [-.05, -.49], [-.27, -.40]], [[.18, .5], [-.14, .18], [-.25, -.14], [-.16, -.42], [.05, -.49], [.25, -.32], [.23, -.07], [.02, .05], [-.21, -.08]]];
+  const D0 = [[0, .5], [.2, .36], [.25, 0], [.2, -.36], [0, -.5], [-.2, -.36], [-.25, 0], [-.2, .36], [0, .5]], two = (a, x, b, y) => a.map(p => [p[0] * .8 + x, p[1]]).concat([[9, 0]], b.map(p => [p[0] * .8 + y, p[1]]));
+  const DIG = [null, [[-.16, .28], [.06, .5], [.06, -.5]], [[-.27, .27], [-.12, .48], [.12, .48], [.27, .27], [.18, .02], [-.27, -.48], [.29, -.48]], [[-.25, .48], [.25, .48], [-.02, .10], [.20, .02], [.28, -.20], [.12, -.46], [-.25, -.42]], [[.15, -.5], [.15, .5], [-.30, -.18], [.32, -.18]], [[.25, .48], [-.19, .48], [-.23, .07], [.08, .12], [.27, -.12], [.18, -.42], [-.05, -.49], [-.27, -.40]], [[.18, .5], [-.14, .18], [-.25, -.14], [-.16, -.42], [.05, -.49], [.25, -.32], [.23, -.07], [.02, .05], [-.21, -.08]],
+    [[-.26, .48], [.27, .48], [-.06, -.5]], [[0, .04], [.22, .2], [.2, .42], [0, .5], [-.2, .42], [-.22, .2], [0, .04], [.26, -.14], [.24, -.4], [0, -.5], [-.24, -.4], [-.26, -.14], [0, .04]]];
+  DIG[9] = DIG[6].map(p => [-p[0], -p[1]]); DIG[10] = two(DIG[1], -.30, D0, .25); DIG[11] = two(DIG[1], -.22, DIG[1], .28); DIG[12] = two(DIG[1], -.32, DIG[2], .25);
   const POLY = [null,
     [[1.14, .52], [1.17, .68], [1.00, .85], [.62, .95], [.22, 1.37], [-.44, 1.39], [-.92, 1.10], [-1.13, .80], [-1.12, .52]],
     [[2.02, .36], [2.02, .40], [1.0, .60], [.50, .74]],
@@ -455,6 +498,7 @@ void dark(inout vec3 al,inout float gl,float w){float c=ed(w);al=mix(al,DARK,c);
     [[1.76, .66], [1.83, 1.15], [1.62, 1.80], [-1.70, 1.82]],
     [[1.44, 1.18], [1.46, 1.40], [.60, 1.54], [.24, 1.95], [-.42, 1.96], [-.60, 1.54], [-1.46, 1.50], [-1.44, 1.18]],
     [[0, 0], [1, 0], [0, 1]]];
+  for (let i = 7; i < 13; i++) POLY[i] = POLY[6];
   // Рисунок кузова каждой машины: полосы, номер, окна, двери, «улыбка»
   const PAINT = [null,
     `if(abs(n.x)<.75&&(l.y>1.02||l.z>.55||l.z<-.6))al=mix(al,uP[2],ed(abs(ax-.15)-.055));
@@ -480,6 +524,40 @@ void dark(inout vec3 al,inout float gl,float w){float c=ed(w);al=mix(al,DARK,c);
     `if(l.z>1.){float my=l.y-1.04-.10*l.x*l.x,mo=max(bx2(vec2(l.x,my),vec2(.66,.13),.05),1.6-l.z),c=ed(mo);if(c>0.){float u=abs(fract(l.x/.165)-.5)*2.,w=my/.12;vec3 t=(w>1.05-1.15*(1.-u)||w<-1.05+u)?PAPER:DARK;al=mix(al,t,c);gl=mix(gl,.4,c);}}
  if(abs(n.x)>.6&&l.z<.4&&l.y>1.5)rnd(al,vec2(sx*(l.z+.40),l.y-1.92),.21);`];
 
+  // Кузнечик, Дракон, Фисташка, Динозавр, Арбуз, Изумруд
+  PAINT[7] = `if(l.z<-.45)al=mix(al,uP[2],ed((abs(fract(l.z/.17)-.5)-.17)*.17));if(n.y>.45&&l.z>-.4)al=mix(al,uP[1],ed(ax-.030));if(abs(n.x)>.6)rnd(al,vec2(sx*(l.z+.36),l.y-.86),.125);`;
+  PAINT[8] = `if(ax>.5&&abs(n.x)>.5)al=mix(al,uP[2],ed(abs(l.y-1.10)-.045)*step(l.z,2.));
+ if(l.z>.80){dark(al,gl,max(bx2(vec2(l.x,l.y-.84-.10*l.x*l.x),vec2(.50,.05),.045),1.6-l.z));if(ax>.5)al*=1.-.75*line(abs(bx2(l.zy-vec2(1.42,1.42),vec2(.42,.52),.09)),.008);
+  float wf=max(bx2(l.xy-vec2(0.,1.68),vec2(.66,.20),.08),1.5-l.z),ws=max(bx2(l.zy-vec2(1.44,1.66),vec2(.30,.20),.07),.5-ax);glass(al,gl,rf,min(wf,ws),l,n);}
+ else{float k=l.z+1.11;k-=.70*clamp(floor(k/.70+.5),-1.,1.);float s=max(bx2(vec2(k,l.y-1.42),vec2(.30,.21),.03),.6-ax);if(n.z<-.6)s=min(s,bx2(l.xy-vec2(0.,1.46),vec2(.62,.27),.03));float c=ed(s);al=mix(al,vec3(.60,.64,.64)*(.62+.38*smoothstep(.0,.55,fract(l.y/.062))),c);gl=mix(gl,.7,c);al*=1.-.6*line(abs(s),.010);
+  if(abs(n.x)>.6)rnd(al,vec2(sx*(l.z-.36),l.y-1.44),.20);if(n.z<-.6&&l.y<.98)al=mix(uP[1],uP[2],ed((abs(fract((ax+l.y)*2.3)-.5)-.25)*.30));}`;
+  PAINT[9] = `float u=abs(n.x)>.55?l.z:l.x+3.,yb=1.0+.045*sin(u*9.)+.035*sin(u*17.+1.)+.02*sin(u*31.);al=mix(al,uP[2],ed(l.y-yb));if(l.y>yb)al=mix(al,uP[1],.55*line(abs(l.y-yb),.006));
+ if(abs(n.x)>.6){float r=length(vec2(l.z,l.y-.80));al=mix(al,uP[1],ed(r-.215));rnd(al,vec2(sx*l.z,l.y-.80),.185);}if(n.z<-.6){float r=length(vec2(l.x,l.y-.84));al=mix(al,uP[1],ed(r-.205));rnd(al,vec2(l.x,l.y-.84),.175);}
+ dark(al,gl,max(bx2(vec2(l.x,l.y-.70-.26*l.x*l.x),vec2(.30,.045),.04),1.4-l.z));
+ float wf=max(bx2(l.xy-vec2(0.,1.46),vec2(.58,.215),.10),.80-l.z),wr=max(bx2(l.xy-vec2(0.,1.45),vec2(.46,.16),.07),l.z+1.3),ws=max(max(bx2(l.zy-vec2(.66,1.45),vec2(.27,.20),.07),(l.z-.93)*.86+(l.y-1.45)*.50),.5-ax),wh=max(bx2(l.zy-vec2(-.40,1.40),vec2(.62,.22),.04),.5-ax);glass(al,gl,rf,min(min(ws,wh),min(wf,wr)),l,n);`;
+  PAINT[10] = `float q=ns(vec2(l.z*2.7+4.,l.x*2.7+l.y*2.+9.));al=mix(al,uP[1],smoothstep(.66,.70,q)*smoothstep(-.3,.1,n.y+.3));if(l.y<1.36&&l.y>.94&&l.z>-1.2)al=mix(al,uP[2],smoothstep(1.14,1.10,l.y));if(abs(n.x)>.6&&l.y<1.9&&l.z<.2)rnd(al,vec2(sx*(l.z+.48),l.y-1.42),.20);`;
+  PAINT[11] = `if(l.y<.86)al=uP[1];if(ax>.5)al*=1.-.75*line(abs(bx2(l.zy-vec2(1.56,1.40),vec2(.36,.50),.09)),.008);al=mix(al,uP[2],ed(abs(l.y-1.32)-.022));if(abs(n.x)>.6)rnd(al,vec2(sx*(l.z-1.56),l.y-1.18),.135);
+ dark(al,gl,max(bx2(vec2(l.x,l.y-.84-.20*l.x*l.x),vec2(.38,.05),.045),1.6-l.z));
+ float wf=max(bx2(l.xy-vec2(0.,1.62),vec2(.62,.215),.09),1.5-l.z),ws=max(bx2(l.zy-vec2(1.56,1.62),vec2(.28,.205),.07),.5-ax),wr=max(bx2(l.xy-vec2(0.,1.62),vec2(.40,.17),.05),l.z-1.2);glass(al,gl,rf,min(wr,min(wf,ws)),l,n);`;
+  PAINT[12] = `al*=.70+.62*ns(n.xz*4.3+n.y*3.7+7.);if(ax>.5&&l.y<.92)al*=1.-.75*line(abs(bx2(l.zy-vec2(.10,.62),vec2(.52,.30),.06)),.007);if(ax>.5&&abs(n.x)>.35)rnd(al,vec2(sx*(l.z-.06),l.y-.755),.125);if(n.y>.5&&l.z>.95){al=mix(al,uP[2],ed(abs(ax-.17)-.045));vec2 q=vec2(-l.x,1.42-l.z);al=mix(al,uP[0],ed(length(q)-.25));rnd(al,q,.205);}gl=1.;N=normalize(N+.12*(vec3(ns(l.zy*5.+3.),ns(l.xz*5.),ns(l.xy*5.+9.))-.5));`;
+  // Кабина экскаватора
+  const CAB = { 10: `float wf=max(bx2(l.xy-vec2(0.,2.12),vec2(.40,.25),.06),.2-l.z),wr=max(bx2(l.xy-vec2(0.,2.14),vec2(.36,.20),.06),l.z+.4),ws=max(bx2(l.zy-vec2(-.10,2.12),vec2(.35,.25),.06),.3-ax);glass(al,gl,rf,min(wr,min(wf,ws)),l,n);` };
+  const CAB6 = `float wf=max(bx2(l.xy-vec2(0.,1.96),vec2(.51,.20),.06),1.2-l.z),ws=max(bx2(l.zy-vec2(1.02,1.96),vec2(.32,.20),.06),.4-ax);glass(al,gl,rf,min(wf,ws),l,n);`;
+  // Детали новых машин: стекло, навес, вафля, вишня, гусеницы, барабан-арбуз, мороженое, самоцвет, шоколад
+  const NEW = `
+ else if(m==3)glass(al,gl,rf,-1.,l,n);
+ else if(m==32){al=mix(uP[1],PAPER,ed((abs(fract(l.z/.32)-.25)-.25)*.32));gl=.2;}
+ else if(m==33){vec2 w=vec2(atan(l.x,l.z+.40)*2.55,l.y*5.);float a=abs(fract(w.x+w.y)-.5),b=abs(fract(w.x-w.y)-.5);al=vec3(.86,.44,.11)*(1.-.42*max(smoothstep(.36,.42,a),smoothstep(.36,.42,b)));gl=.1;}
+ else if(m==34){al=vec3(.76,.020,.045);gl=1.;}
+ else if(m==35){float s;vec2 q=vec2(l.z,l.y-.40);if(abs(q.x)<1.04)s=q.y>0.?q.x:3.34-q.x;else{float a=atan(abs(q.x)-1.04,q.y);s=q.x>0.?1.04+a*.40:4.38+(3.1416-a)*.40;}float k=fract((s-uX.x)/.24);float e=smoothstep(.0,.06,k)*smoothstep(.56,.50,k),f=1.-step(.985,ax-.0)*step(abs(n.x),2.)*step(.6,abs(n.x));al=mix(vec3(.012,.010,.018),vec3(.085,.075,.105),e*f);gl=.25;}
+ else if(m==36){float r=length(l.xy),a=atan(l.y,l.x)/6.2832;if(l.z<-1.2&&n.z<-.55){al=mix(uP[2],vec3(.90,.95,.80),ed(r-.50));al=mix(al,vec3(.86,.045,.075),ed(r-.44));float k=fract(a*8.),q=length(vec2((k-.5)*r*.78,(r-.30)*.62))-.026;q=min(q,length(vec2((fract(a*5.+.3)-.5)*r*1.25,(r-.16)*.62))-.022);al=mix(al,vec3(.020,.010,.012),ed(q));gl=.8;}
+  else{float w=fract(a*10.+.10*sin(l.z*7.+a*30.)+.06*sin(l.z*17.));al=mix(uP[2],uP[1],smoothstep(.0,.05,w)*smoothstep(.47,.42,w));gl=.9;}}
+ else if(m==37){al=uP[2]*.96;float a=atan(l.x,l.z+.40);vec2 g=vec2(a*3.2,l.y*7.);ivec2 i=ivec2(floor(g));float h=hs(i);if(h>.52){vec2 q=fract(g)-.5;float c=cos(h*40.),s=sin(h*40.);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);float d=max(abs(q.x)-.24,abs(q.y)-.07);al=mix(al,h<.68?vec3(1.,.22,.42):h<.84?vec3(1.,.62,.04):vec3(.16,.05,.02),smoothstep(.03,-.03,d));}gl=.35;}
+ else if(m==38){al=uP[2];em=uP[2]*(.40+.30*sin(uTime*3.2));gl=1.2;}
+ else if(m==39){al=vec3(.100,.027,.012);gl=.6;}`;
+  // Уточнения поверх общих материалов: номер на спине мотоциклиста
+  const OVER = { 7: `if(m==2&&n.z<-.15&&l.y>1.15&&l.y<1.65&&ax<.26)rnd(al,vec2(l.x,l.y-1.43),.125);` };
+
   // Общие материалы: числа совпадают с кодами деталей в сетках
   const MATS = `
  if(m==2){al=uP[1];gl=.8;}else if(m==11){al=uP[2];gl=.8;}else if(m==4){al=vec3(.022,.018,.030);gl=.28;}else if(m==14){al=DARK;gl=.1;}
@@ -490,11 +568,11 @@ void dark(inout vec3 al,inout float gl,float w){float c=ed(w);al=mix(al,DARK,c);
 void main(){GP=vW;vec3 l=vL,n=normalize(vLN),N=normalize(vN),V=vW-uCam;float t=length(V);V/=t;if(dot(N,V)>0.)N=normalize(N-V*dot(N,V)*1.02);vec3 f=fwidth(l);PX=max(length(f)*.62,1e-4);
  vec3 al=uP[0],em=vec3(0.);float gl=1.,rf=.04,ax=abs(l.x),sx=sign(n.x);int m=vM;
  if(m==1){${PAINT[id]}}
- else if(m==17){float wf=max(bx2(l.xy-vec2(0.,1.96),vec2(.51,.20),.06),1.2-l.z),ws=max(bx2(l.zy-vec2(1.02,1.96),vec2(.32,.20),.06),.4-ax);glass(al,gl,rf,min(wf,ws),l,n);}
+ else if(m==17){${CAB[id] || CAB6}}
  else if(m==8){al=vec3(1.,.539,.014);gl=.8;float r=length(l.xy-vec2(0.,1.16)),a=(fract(atan(l.y-1.16,l.x)/1.2566)-.5)*1.2566;al=mix(al,DARK,ed(length(vec2(r-.16,a*r))-.05));}
- else if(m==12){${id === 2 ? 'al=vec3(.90,.88,.84);if(l.y>.93&&l.y<1.03&&l.z>-.02)al=vec3(.012,.012,.03);else if(ax<.05)al=vec3(.871,.032,.013);' : id === 4 ? 'al=vec3(.02,.015,.03);if(n.z>.4){float c=ed(dig(vec2(-l.x,l.y-1.93)/.13)*.13);em=vec3(1.,.62,.08)*c;}' : 'al=vec3(1.,.195,.01);em=vec3(1.,.40,.05)*(.45+.55*sin(uTime*9.));'}}
- else if(m==13){al=vec3(.332,.274,.456);gl=0.;}
- else{${MATS}}
+ else if(m==12){${id === 2 ? 'al=vec3(.90,.88,.84);if(l.y>.93&&l.y<1.03&&l.z>-.02)al=vec3(.012,.012,.03);else if(ax<.05)al=vec3(.871,.032,.013);' : id === 4 ? 'al=vec3(.02,.015,.03);if(n.z>.4){float c=ed(dig(vec2(-l.x,l.y-1.93)/.13)*.13);em=vec3(1.,.62,.08)*c;}' : id === 8 ? 'al=vec3(.02,.12,.90);em=vec3(.05,.30,1.)*(sin(uTime*11.+(l.x>0.?0.:3.14))>0.?1.6:.12);' : 'al=vec3(1.,.195,.01);em=vec3(1.,.40,.05)*(.45+.55*sin(uTime*9.));'}}
+ else if(m==13){al=vec3(.332,.274,.456);gl=0.;}${id > 6 ? NEW : ''}
+ else{${MATS}}${OVER[id] || ''}
  vec3 c=lit(al,N,vA,V,gl,rf);o=fin(c,em,V,t,1.);}`;
 
   S.wheel = S.common + meshHead + `
@@ -515,7 +593,7 @@ void main(){GP=vW;vec3 l=vL,n=normalize(vLN),N=normalize(vN),V=vW-uCam;float t=l
  else if(m==50){float v=l.y;al=mix(vec3(1.,.144,.007),vec3(.92,.90,.88),max(ed(abs(v-.42)-.08),ed(abs(v-.70)-.06)));gl=.4;}
  else if(m==51)al=vec3(.023,.015,.051);
  else if(m==25||m==21)al=vec3(.84,.88,.97);else if(m==26)al=vec3(1.,.195,.01);
- else if(m==19){float q=ns(vW.xz*3.);al=uW==1?vec3(.82,.87,.98):uW==2?mix(vec3(1.,.36,.10),vec3(.92,.24,.06),q):uW==4?mix(vec3(.30,.26,.30),vec3(.19,.16,.20),q):uW==5?mix(vec3(.86,.66,.42),vec3(.72,.52,.32),q):uW==6?mix(vec3(1.,.42,.05),vec3(.80,.14,.03),smoothstep(.35,.65,ns(vW.xz*7.)))*(.8+.4*ns(vW.xz*15.)):uW==7?vec3(.94,.90,.96):uW==8?vec3(.80,.16,.62):mix(vec3(.42,.36,.60),vec3(.30,.25,.46),q);if(uW==8)gl=.7;}
+ else if(m==19){float q=ns(vW.xz*3.);al=uW==1?vec3(.82,.87,.98):uW==2?mix(vec3(1.,.36,.10),vec3(.92,.24,.06),q):uW==4?mix(vec3(.30,.26,.30),vec3(.19,.16,.20),q):uW==5?mix(vec3(.86,.66,.42),vec3(.72,.52,.32),q):uW==6?mix(vec3(1.,.42,.05),vec3(.80,.14,.03),smoothstep(.35,.65,ns(vW.xz*7.)))*(.8+.4*ns(vW.xz*15.)):uW==7?vec3(.94,.90,.96):uW==8?vec3(.80,.16,.62):uW==9?mix(vec3(.035,.026,.034),vec3(.075,.055,.065),q):uW==10?mix(vec3(.92,.40,.06),vec3(1.,.56,.14),q):uW==11?mix(vec3(.94,.74,.46),vec3(.80,.58,.34),q):uW==12?mix(vec3(.05,.07,.16),vec3(.09,.12,.25),q):mix(vec3(.42,.36,.60),vec3(.30,.25,.46),q);if(uW==8||uW==9||uW==10||uW==12)gl=uW==12?1.2:.8;}
  else if(m==70){al=vec3(.042,.027,.075);gl=.35;float r=length(l.xz)/2.62;if(n.y>.7){float a=fract(atan(l.x,l.z)/.3491);al=mix(al,vec3(.92,.90,.86),ed((abs(r-.88)-.02)*2.62)*ed((abs(a-.275)-.275)*.8));}}
  else if(m==71){al=vec3(.90,.87,.84);gl=.4;if(n.y>.7)al=vec3(1.,.254,.023);else if(n.z>.6){float s=min(uX.z*.92,1.5);al=mix(al,vec3(.018,.010,.035),ed(num(vec2(-l.x,l.y+uX.z*.5)/s,int(uX.y+.5))*s));}}
  else if(m==90){vec2 p=vec2(l.x,l.z);float u=fract((p.y+abs(p.x)*.9)/1.1);al=mix(vec3(1.,.254,.023),vec3(.93,.91,.88),ed((abs(u-.25)-.25)*.8));if(n.y<.2)al=vec3(.023,.015,.051);gl=.4;}
@@ -529,7 +607,15 @@ void main(){GP=vW;vec3 l=vL,n=normalize(vLN),N=normalize(vN),V=vW-uCam;float t=l
   else if(m==183){float a=.5+.5*sin(uTime*2.+GP.z);al=mix(q.rgb,uTint,.75);em=al*(.30+.22*a)*(l.y>0.?1.:.8);}
   else if(m==157){al=uTint;al*=.9+.2*ns(l.xz*2.+l.y);gl=0.;}
   else if(m==154){float r=length(vec2(l.y-.78,l.z));if(abs(l.x)>.66)al*=.72+.28*step(.5,fract(r*7.));else al*=.86+.16*ns(vec2(l.x*9.,atan(l.y-.78,l.z)*6.));}
-  else if(m==186)al*=l.y<.36?1.15:1.;}
+  else if(m==186)al*=l.y<.36?1.15:1.;
+  else if(m==213||m==211){al=uTint;if(m==213)em=al*.10;}else if(m==230){al=uTint;em=al*1.25;al*=.35;}else if(m==239){em=al*1.2;al*=.4;}
+  else if(m==201){float q=ns(l.xz*3.1+vec2(l.y*2.7,l.y*1.9));al=mix(al,uTint,smoothstep(.56,.60,q));}
+  else if(m>194&&m<199)al*=1.-.30*smoothstep(.58,.66,ns(vec2(l.z*2.2+l.x,l.y*2.4+3.)));
+  else if(m==203){float r=length(l.xz)+.05*ns(l.xz*7.);al=r<.30?vec3(.10,.42,.72):r<.46?vec3(.95,.88,.72):r<.62?vec3(1.,.62,.08):r<.80?vec3(.86,.28,.05):r<.94?vec3(1.,.74,.30):vec3(.70,.42,.30);if(r<.30)em=vec3(.05,.22,.40);gl=.5;}
+  else if(m==212){vec2 g=l.xy*6.;ivec2 i=ivec2(floor(g));float h=hs(i);al=uTint;if(h>.42){vec2 q=fract(g)-.5;float c=cos(h*40.),s=sin(h*40.);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);al=mix(al,h<.60?PAPER:h<.80?vec3(1.,.70,.10):vec3(.30,.45,1.),ed((max(abs(q.x)-.24,abs(q.y)-.08))/6.));}}
+  else if(m==217){float u=fract((l.y+l.x*.6)*1.5);al=mix(al,PAPER,ed((abs(u-.5)-.25)*.66));}
+  else if(m==233){vec2 g=floor(vec2(abs(n.x)>.6?l.z:l.x,l.y)/.115);al=mod(g.x+g.y,2.)<.5?PAPER:INK;if(uX.z>.5){float u=fract((l.x+l.y)/.42);al=mix(vec3(1.,.30,.03),PAPER,ed((abs(u-.5)-.25)*.42));}}
+  else if(m==219)al*=.80+.34*ns(vec2(l.x*9.+l.z*2.,l.y*2.5));}
  else{${MATS}}
  vec3 c=lit(al,N,m==70?1.:vA,V,gl,rf);o=fin(c,em,V,t,fk);}`;
 
@@ -548,6 +634,18 @@ void main(){GP=vW;if(uW==7&&abs(vW.x)<4.&&vW.y>-.5&&vW.y<1.6)for(int i=0;i<4;i++
  else if(vF==9){float h=ns(vec2(atan(N.x,N.z)*1.9+floor(vP.x)*5.,vP.y*6.5)),q=ns(vec2(atan(N.x,N.z)*1.1,vP.y*1.7+3.));al=mix(al,vec3(.035,.026,.034),smoothstep(.70,.78,h)*smoothstep(.30,.5,q));al*=mix(.55,1.,smoothstep(0.,.9,vP.y));}
  else if(vF==10){al*=.78+.42*ns(vec2(vP.x*1.4+vP.y,vP.z*1.4-vP.y));float b=max(dot(V,uKey),0.);em=al*uKC*.10*b*b;}
  else if(vF==12){float w=.30+.70*smoothstep(-.35,.95,dot(N,uKey));vec3 c=al*(mix(uAD,uAU,.5+.5*N.y)*mix(.80,1.,vA)+uKC*w*.86);o=fin(c,vec3(0.),V,t,1.);return;}
+ else if(vF==14){float f=ns(vec2(vP.x*2.+vP.z*2.,vP.y*2.2+uTime*3.)),h=ns(vec2(vP.x*5.-vP.z*4.,vP.y*3.+uTime*4.2));al*=.75+.9*smoothstep(.5,.8,f*.6+h*.5);gl=.9;}
+ else if(vF==15){float u=abs(N.x)>abs(N.z)?vP.z:vP.x;vec2 g=vec2(u/1.15,vP.y/1.35),f=fract(g)-.5;ivec2 i=ivec2(floor(g))+ivec2(int(floor(vP.x/9.))*17,int(abs(N.x)>abs(N.z))*31);vec3 wd=fwidth(vP);float h=hs(i),px=max(max(wd.x,wd.z)/1.15,wd.y/1.35);if(abs(N.y)<.5&&vP.y>3.4){float w=smoothstep(px,-px,max(abs(f.x)-.30,abs(f.y)-.32));vec3 c=h<.34?vec3(1.,.70,.30):h<.46?vec3(.50,.78,1.):h<.55?vec3(1.,.46,.72):vec3(.030,.040,.115);float on=step(h,.55);em=c*on*w*(.75+.35*fract(h*37.));al=mix(al,c*.3,w);gl=mix(.2,.6,w);}em+=al*.10;}
+ else if(vF==17){float q=ns(vec2(vP.z*.9+vP.x*.5,vP.y*1.1+3.))*.6+ns(vec2(vP.z*2.1,vP.y*2.3+vP.x))*.4;al*=1.-.34*smoothstep(.55,.60,q);al*=.86+.20*smoothstep(-.6,.8,N.y);al=mix(al,vec3(.92,.70,.42),smoothstep(-.62,-.90,N.y)*.85);}
+ else if(vF==18){float q=ns(vP.xz*4.1+vec2(vP.y*3.7,vP.y*2.9));al=mix(al,vec3(.62,.22,.42),smoothstep(.60,.64,q));gl=.3;}
+ else if(vF==20){float u=vP.x+vP.z,k=fract(u/1.6),h=hs(ivec2(int(floor(u/1.6)),7));em=mix(h<.4?vec3(1.,.62,.24):h<.7?vec3(1.,.42,.60):vec3(.40,.72,1.),vec3(1.,.90,.70),smoothstep(.6,2.2,vP.y)*.6)*(k<.05?.12:.85)*(.72+.28*ns(vec2(u*3.,vP.y*3.)));al=vec3(.05);}
+ else if(vF==21){float v=vP.y*.92+(vP.x+vP.z)*.42,u=fract(v),p=fwidth(v);al=mix(al,vec3(.94,.92,.90),smoothstep(p,-p,abs(u-.5)-.25));gl=.8;}
+ else if(vF==23){vec2 g=(abs(N.z)>.5?vP.xy:abs(N.y)>.6?vP.xz:vP.zy)*2.4;ivec2 i=ivec2(floor(g));vec3 wd=fwidth(vP);float h=hs(i),p=3.4*max(wd.x,max(wd.y,wd.z));if(h>.45){vec2 q=fract(g)-.5;float c=cos(h*40.),s=sin(h*40.);q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);al=mix(al,h<.62?vec3(.95):h<.80?vec3(1.,.70,.10):vec3(.30,.42,1.),smoothstep(p*.5,-p*.5,max(abs(q.x)-.26,abs(q.y)-.085)));}gl=.5;}
+ else if(vF==24){em=al*.12;gl=1.;}
+ else if(vF==25){float w=.34+.66*smoothstep(-.45,.95,dot(N,uKey));al*=.92+.14*ns(vP.xz*3.+vP.y*2.);vec3 c=al*(mix(uAD,uAU,.5+.5*N.y)*mix(.74,1.,vA)+uKC*w*.82);o=fin(c,vec3(0.),V,t,1.);return;}
+ else if(vF==26){float k=fract(vP.y/2.9);al=mix(al,vec3(.94,.92,.90),step(.5,k));gl=.3;}
+ else if(vF==28){vec2 g=floor(vec2(vP.x+vP.z,vP.y)/.2);al=mod(g.x+g.y,2.)<.5?vec3(.93):vec3(.03);gl=.4;}
+ else if(vF==29){float k=vP.y*.62,j=floor(k),f=k-j,h=hs(ivec2(int(j),5));al=h<.33?vec3(1.,.70,.42):h<.66?vec3(1.,.50,.58):vec3(.96,.84,.66);al=mix(al,vec3(1.,.95,.88),smoothstep(.80,.86,f));al*=.92+.14*ns(vP.xz*6.+vP.y*6.);}
  else if(vF==13){float g=ns(vec2((vP.x+vP.z)*1.2,vP.y*13.));al*=.80+.30*g;}
  o=fin(lit(al,N,vA,V,gl,.04),em,V,t,1.);}`;
 
@@ -562,14 +660,16 @@ float AA(float d,float p){return clamp(.5-d/p,0.,1.);}
 vec4 leaf(vec2 p,float s,float dens,float px){vec2 g=p/s;ivec2 i=ivec2(floor(g));float h=hs(i),k=hs(i+ivec2(57,13));vec3 mid=vec3(.86,.36,.05);float far=smoothstep(.22,.75,px/s);if(h>dens)return vec4(mid,dens*.62*far);
  vec2 q=fract(g)-.5-(vec2(k,fract(k*7.3))-.5)*.30;float a=h*60.;q=vec2(cos(a)*q.x-sin(a)*q.y,sin(a)*q.x+cos(a)*q.y);float d=length(q*vec2(1.,1.9+.9*q.x))-.40;
  vec3 c=k<.32?vec3(1.,.47,.04):k<.58?vec3(.90,.20,.03):k<.84?vec3(1.,.70,.09):vec3(.55,.06,.04);c*=.80+.35*fract(h*91.);c*=1.-.25*AA(abs(q.y)-.02,px/s);return vec4(mix(c,mid,far),mix(AA(d,px/s*1.5),dens*.62,far));}
+// Море у берега: от бирюзы к синеве, солнечные блики
+vec3 sea(vec2 p,float d,out float gl,out vec3 em){float a=nt(p*.55+vec2(uTime*.10,uTime*.06)),b=nt(p*1.35-vec2(uTime*.13,-uTime*.09)),w=a*.6+b*.4;vec3 c=mix(vec3(.16,.62,.66),vec3(.030,.235,.480),smoothstep(0.,7.5,d));c=mix(c,vec3(.010,.105,.330),smoothstep(7.,30.,d));c*=.82+.42*w;float k=cau(p*.55);em=vec3(.55,.85,.90)*k*.22*smoothstep(12.,1.,d)+vec3(1.,.95,.80)*smoothstep(.74,.80,w)*.35;gl=.8;return c;}
 float lavaw(float x,float z,out float rc){float s=x<0.?7.:0.,k=6.2831853/uPer;rc=7.6+sin(z*k*2.+s)+.45*sin(z*k*5.+s*2.1);return 1.15+.30*sin(z*k*3.+s*1.7);}
 void main(){GP=vW;vec3 N=normalize(vN),V=vW-uCam;float t=length(V);V/=t;float x=vP.x,ax=abs(x),z=vP.z,wz=vW.z;vec2 fw=fwidth(vec2(x,wz));float px=max(fw.x,1e-4),pz=max(fw.y,1e-4);
  vec2 uv=vec2((x+15.)/30.,z/uPer);uv.x=clamp(uv.x,.004,.996);float ao=texture(uLM,vec2(uv.x*.5,uv.y)).r,sh=texture(uLM,vec2(.5+uv.x*.5,uv.y)).r,inb=smoothstep(14.9,14.2,ax);ao=mix(1.,ao,inb);sh=mix(1.,sh,inb);
  vec3 al,em=vec3(0.);float gl=0.;float n1=nt(vP.xz*3.1);
  if(uW==7&&ax<3.8){for(int i=0;i<4;i++)if(wz>uGap[i].x&&wz<uGap[i].y)discard;}
- if(ax<3.55){al=uW==1?vec3(.070,.068,.191):uW==2?vec3(.145,.061,.084):uW==4?vec3(.062,.046,.066):uW==5?vec3(.060,.088,.225):uW==6?vec3(.098,.080,.098):uW==7?vec3(.150,.112,.320):uW==8?vec3(.150,.135,.250):vec3(.068,.058,.162);al*=.90+.2*n1;vec3 wh=vec3(.90,.88,.88);
+ if(ax<3.55){al=uW==1?vec3(.070,.068,.191):uW==2?vec3(.145,.061,.084):uW==4?vec3(.062,.046,.066):uW==5?vec3(.060,.088,.225):uW==6?vec3(.098,.080,.098):uW==7?vec3(.150,.112,.320):uW==8?vec3(.150,.135,.250):uW==9?vec3(.108,.074,.092):uW==10?vec3(.150,.066,.046):uW==11?vec3(.128,.098,.122):uW==12?vec3(.036,.033,.078):vec3(.068,.058,.162);al*=.90+.2*n1;vec3 wh=vec3(.90,.88,.88);
   float dz=abs(fract(wz/3.2)-.26)-.26;float dash=clamp(.5-dz*3.2/pz,0.,1.);dash=mix(dash,.52,smoothstep(1.2,3.2,pz));al=mix(al,wh,clamp(.5-(abs(ax-1.15)-.075)/px,0.,1.)*min(1.,.17/px)*dash);
-  {float e=clamp(.5-(abs(ax-3.22)-.08)/px,0.,1.)*min(1.,.18/px);al=mix(al,uW==3||uW==4?vec3(1.,.434,.027):uW==5?vec3(1.,.74,.36):wh,uW==7?0.:e);if(uW==4)em=vec3(1.,.28,.03)*e*.55;}
+  {float e=clamp(.5-(abs(ax-3.22)-.08)/px,0.,1.)*min(1.,.18/px);al=mix(al,uW==3||uW==4?vec3(1.,.434,.027):uW==5?vec3(1.,.74,.36):uW==12?vec3(.30,.85,1.):wh,uW==7||uW==10?0.:e);if(uW==12)em=vec3(.10,.62,1.)*e*.55;if(uW==4)em=vec3(1.,.28,.03)*e*.55;}
   float q=nt(vP.xz*vec2(1.1,.6)+5.)+.13*n1;
   if(uW==1){al=mix(al,vec3(.78,.83,.95),smoothstep(.90,.95,q+.52*smoothstep(2.3,3.7,ax))*.92);gl=.25;}
   else if(uW==2)al=mix(al,vec3(.871,.323,.102),smoothstep(.86,1.02,q+.46*smoothstep(2.4,3.6,ax))*.85);
@@ -577,7 +677,12 @@ void main(){GP=vW;vec3 N=normalize(vN),V=vW-uCam;float t=length(V);V/=t;float x=
   else if(uW==5)al=mix(al,vec3(.72,.54,.33),smoothstep(.86,1.0,q+.48*smoothstep(2.3,3.6,ax))*.9);
   else if(uW==6){gl=.5*smoothstep(.62,.30,q);al*=mix(1.,.72,smoothstep(.62,.30,q));vec4 f=leaf(vP.xz*vec2(1.,1.),.46,.16+.62*smoothstep(1.9,3.5,ax),max(px,pz*.6));al=mix(al,f.rgb*.9,f.a);gl*=1.-f.a;}
   else if(uW==7){float k=smoothstep(3.02,3.06,ax);al=mix(al,mix(vec3(1.,.20,.12),wh,AA((abs(fract(wz/1.6)-.25)-.25)*1.6,pz)),k);gl=.35;}
+  else if(uW==9){al=mix(al,vec3(.40,.19,.10),smoothstep(.90,1.03,q+.44*smoothstep(2.3,3.6,ax))*.9);}
+  else if(uW==10){gl=.45;float k=smoothstep(3.02,3.05,ax);vec3 b=mix(vec3(.86,.55,.25),vec3(.70,.40,.16),AA((abs(fract(wz/.62)-.5)-.40)*-.62,pz));al=mix(al,b,k);gl*=1.-k;}
+  else if(uW==11)al=mix(al,vec3(.88,.69,.43),smoothstep(.88,1.02,q+.48*smoothstep(2.3,3.6,ax))*.92);
+  else if(uW==12){float w=smoothstep(.70,.36,q);gl=.35+.9*w;float s=nt(vec2(x*1.3+3.,wz*.16)),h=hs(ivec2(int(floor(wz/11.)),x<0.?3:8));vec3 c=h<.3?vec3(1.,.16,.62):h<.6?vec3(.10,.55,1.):h<.8?vec3(.62,.24,1.):vec3(1.,.55,.10);em+=c*smoothstep(.45,.95,s)*smoothstep(.2,3.4,ax)*(.10+.32*w);}
   else if(uW==8)al*=.93+.10*sin(x*58.)*sin(wz*58.)*smoothstep(.05,.015,max(px,pz));
+  if(uW==11)for(int i=0;i<4;i++)if(wz>uGap[i].x&&wz<uGap[i].y){float d=min(wz-uGap[i].x,uGap[i].y-wz);al=sea(vec2(x,wz),1.6+d*.6,gl,em);al=mix(vec3(.92,.96,.96),al,smoothstep(.10,.42,d+.16*sin(x*3.+uTime*2.)));}
   for(int i=0;i<2;i++){float d=wz-(i==0?uLine.x:uLine.y);if(abs(d)<1.5&&ax<3.2){vec2 g=floor(vec2(x,d)/.5);al=mod(g.x+g.y,2.)<.5?wh:vec3(.018,.010,.035);}}}
  else if(uW==4){float n=nt(vP.xz*.8),m=nt(vP.xz*2.3+7.);al=mix(vec3(.150,.092,.120),vec3(.062,.036,.058),n)*(.8+.4*m);if(N.y>.97)al=mix(al,vec3(.21,.16,.19),.5*m);float rc,wd=lavaw(x,z,rc),d=abs(ax-rc)/wd;float c=abs(nt(vP.xz*.55)-.5);em=vec3(1.,.16,.012)*AA(c-.012,.014+px*.2)*(.6+.4*sin(uTime*1.3+wz*.4))*smoothstep(2.6,1.2,d)*.9;em+=vec3(1.,.20,.03)*.32*exp(-max(d-1.,0.)*1.5);
   if(d<1.12){float fl=uTime*.55;float a=nt(vec2((ax-rc)*1.5+x*.0,wz*.62-fl)),b=nt(vec2((ax-rc)*3.6+5.,wz*1.5-fl*1.9));float h=a*.65+b*.45,cr=smoothstep(.50,.62,h+.34*smoothstep(.55,1.,d));vec3 hot=mix(vec3(1.,.17,.012),vec3(1.,.66,.14),smoothstep(.55,.20,h));float k=smoothstep(1.12,.98,d);al=mix(al,vec3(.05,.03,.045),k);em=mix(em,mix(hot*1.25,vec3(.55,.05,.01)*.5,cr),k);}}
@@ -587,6 +692,11 @@ void main(){GP=vW;vec3 N=normalize(vN),V=vW-uCam;float t=length(V);V/=t;float x=
  else if(uW==8){if(ax<5.3){al=vec3(.115,.290,.880);float zz=abs(fract(wz/1.4)-.5)*1.4;al=mix(al,vec3(1.,.56,.03),AA(abs(ax-4.42+zz*.8-.28)-.11,max(px,pz)));al=mix(al,vec3(.92,.90,.88),AA(abs(ax-5.18)-.07,px));al*=.94+.10*sin(x*58.)*sin(wz*58.)*smoothstep(.05,.015,max(px,pz));}
   else{float bx=floor(x/1.2),of=hs(ivec2(int(bx),3))*6.4,bz=floor((wz+of)/6.4),h=hs(ivec2(int(bx),int(bz))),fx=x/1.2-bx,fz=(wz+of)/6.4-bz;al=mix(vec3(.62,.305,.115),vec3(.80,.450,.190),h);al*=.86+.24*nt(vec2(x*5.+h*40.,wz*.42+h*9.));float jx=AA((min(fx,1.-fx)*1.2-.014),px)*min(1.,.05/px),jz=AA((min(fz,1.-fz)*6.4-.014),pz)*min(1.,.05/pz);al*=1.-.62*max(jx,jz);gl=.45;
    if(x<-6.4&&x>-8.8){float sl=AA((abs(fract(wz/1.1)-.5)-.17)*1.1,pz)*AA(abs(x+7.6)-1.02,px);al=mix(al,mix(vec3(.36,.16,.07),vec3(.62,.33,.15),.5),sl);float ra=AA(abs(abs(x+7.6)-.62)-.085,px);al=mix(al,vec3(.86,.86,.92),ra);gl=mix(gl,.8,ra);}}}
+ else if(uW==9){float n=nt(vP.xz*vec2(.7,.5)),m=nt(vP.xz*2.1+7.);al=mix(vec3(.50,.235,.110),vec3(.300,.125,.080),n)*(.82+.36*m);al=mix(al,vec3(.075,.215,.290),smoothstep(.56,.74,nt(vP.xz*.62+11.))*.75);vec4 f=leaf(vP.xz,.70,.18,max(px,pz*.6));al=mix(al,f.rgb*vec3(.9,.5,.6),f.a*.8);}
+ else if(uW==10){float n=nt(vP.xz*vec2(.6,.4));al=mix(vec3(1.,.50,.66),vec3(1.,.74,.80),n);float s=x<0.?7.:0.,k=6.2831853/uPer,qd=(ax-(7.5+.55*sin(z*k*2.+s)+.35*sin(z*k*5.+s*1.7)))/1.05,d=abs(qd);if(d>1.02){vec2 g=vP.xz*2.6;ivec2 i=ivec2(floor(g));float h=hs(i),p=max(px,pz*.6)*2.6;if(h>.66){vec2 q=fract(g)-.5;float c=cos(h*60.),e=sin(h*60.);q=vec2(c*q.x-e*q.y,e*q.x+c*q.y);al=mix(al,h<.76?vec3(1.,.96,.92):h<.84?vec3(1.,.68,.08):h<.92?vec3(.36,.44,1.):vec3(.62,.24,.86),AA(max(abs(q.x)-.22,abs(q.y)-.065),p)*smoothstep(.9,.3,p));}gl=.35;}
+  float e=smoothstep(1.12,.94,d);if(e>0.){float fl=uTime*.5,a=nt(vec2(qd*1.4+3.,wz*.55-fl)),b=nt(vec2(qd*3.1,wz*1.3-fl*1.7));al=mix(al,mix(vec3(.105,.036,.018),vec3(.26,.105,.055),smoothstep(.42,.78,a*.6+b*.4)),e);gl=mix(gl,1.1,e);}al=mix(al,vec3(1.,.92,.88),smoothstep(.16,.04,abs(d-1.10))*.8);}
+ else if(uW==11){float s=x<0.?7.:0.,k=6.2831853/uPer,sh=8.6+1.3*sin(z*k*2.+s*1.3)+.8*sin(z*k*5.+s*2.),d=ax-sh;float n=nt(vP.xz*vec2(.7,.5)),r=sin(wz*3.1+x*1.2+5.*nt(vP.xz*.35));al=mix(vec3(.94,.74,.46),vec3(.80,.58,.34),n)*(.95+.07*r*smoothstep(.25,.05,pz));float tide=.35+.40*sin(uTime*.75+wz*.21)+.25*nt(vec2(wz*.7,uTime*.10));al=mix(al,al*vec3(.62,.58,.60),smoothstep(-1.1,-.2,d-tide*.5));float w=smoothstep(-.06,.06,d-tide*.55+.12);if(w>0.){vec3 c=sea(vec2(x,wz),max(d,0.),gl,em);al=mix(al,c,w);N=normalize(mix(N,vec3(0.,1.,0.),w));}al=mix(al,vec3(.95,.98,.98),smoothstep(.30,.10,abs(d-tide*.55-.06)));}
+ else if(uW==12){vec2 g=vP.xz/1.25;float l=max(AA(min(fract(g.x),1.-fract(g.x))*1.25-.022,px),AA(min(fract(g.y),1.-fract(g.y))*1.25-.022,pz))*smoothstep(.5,.1,max(px,pz));al=mix(vec3(.100,.092,.190),vec3(.076,.068,.150),nt(floor(g)*3.1))*(1.-.45*l);al=mix(al,vec3(.42,.40,.60),AA(abs(ax-3.72)-.12,px));gl=.45;float h=hs(ivec2(int(floor(wz/7.)),x<0.?5:9));vec3 c=h<.3?vec3(1.,.16,.62):h<.6?vec3(.10,.55,1.):h<.8?vec3(.62,.24,1.):vec3(1.,.55,.10);em=c*.10*smoothstep(4.,7.5,ax)*(.5+.8*nt(vec2(x*.8,wz*.4)));}
  else if(uW==1)al=vec3(.80,.85,.97);
  else if(uW==2)al=mix(vec3(1.,.323,.084),vec3(.888,.212,.048),nt(vP.xz*vec2(.8,.3)));
  else al=mix(vec3(.386,.342,.539),vec3(.266,.231,.413),nt(vP.xz*2.));
@@ -629,7 +739,27 @@ vec3 room(vec3 r){vec3 q=abs(r)+1e-4;float tx=52./q.x,ty=(r.y>0.?46.:4.)/q.y,tz=
   float cu=abs(abs(u.x-16.)-21.)-3.6;if(cu<0.&&h>3.5&&h<41.5)c=mix(vec3(1.,.42,.20),vec3(1.,.62,.30),.5+.5*sin(u.x*2.6+sin(h*.2)*.8));if(abs(h-41.6)<.55&&abs(u.x-16.)<27.)c=vec3(.42,.20,.09);}
  else{float k=floor(u.x/44.+.5);vec2 w=vec2(abs(u.x-k*44.)-7.,abs(h-24.)-5.6);float d=max(w.x,w.y);if(d<0.){float m=mod(k,3.);vec2 z=vec2(u.x-k*44.,h-24.);c=m<1.?vec3(1.,.80,.42):m<2.?vec3(.40,.56,.98):vec3(1.,.66,.62);if(m<1.){c=mix(c,vec3(1.,.36,.16),smoothstep(3.1,2.9,length(z-vec2(2.,1.))));c=mix(c,vec3(.36,.30,.72),smoothstep(.2,-.2,z.y+2.6+1.2*sin(z.x*.7)));}else if(m<2.){c=mix(c,vec3(1.,.96,.90),smoothstep(.2,-.2,abs(z.x*.8)+z.y-2.4)*step(-3.4,z.y));c=mix(c,vec3(.94,.26,.16),smoothstep(.2,-.2,max(abs(z.x)-.9,abs(z.y+2.6)-1.3)));}else c=mix(c,vec3(1.,.95,.88),smoothstep(2.7,2.5,min(length(z-vec2(-1.7,.9)),min(length(z-vec2(1.7,.9)),length(z*vec2(.8,1.)+vec2(0.,1.2))))));}else if(d<.9)c=vec3(.50,.26,.13);}
  if(h<5.2)c=h>4.75?vec3(.72,.68,.70):vec3(.95,.92,.90);return c*mix(.86,1.,smoothstep(0.,30.,h))*.94;}
-void main(){vec3 r=normalize(vD);r.y-=uHor;vec3 a=sky(r);if(uW==4)a=volcano(r,a);else if(uW==5)a=deep(r,a);else if(uW==6)a=autumn(r,a);else if(uW==7)a=heaven(r,a);else if(uW==8)a=mix(uSk[0],room(r),.92);
+// Долина динозавров: низкое солнце, дымящая гора, три гряды с древовидными папоротниками
+vec3 valley(vec3 r,vec3 a){float y=r.y/length(r.xz),x=atan(r.x,r.z);vec3 s=normalize(vec3(-.34,.20,1.));float d=dot(r,s);a+=vec3(1.,.50,.20)*(.42*pow(max(d,0.),9.)+.5*pow(max(d,0.),80.));a=mix(a,vec3(1.4,1.18,.82),smoothstep(.99830,.99865,d));
+ float c=smoothstep(.50,.78,fb(vec2(x*2.2-uTime*.005,y*7.5)))*smoothstep(.10,.28,y)*smoothstep(1.,.45,y);a=mix(a,vec3(1.,.82,.74),c*.6);
+ float mx=x-.42,h0=.030+.20*exp(-pow(abs(mx)/.20,1.25));h0=min(h0,.185+.006*nq(vec2(x*70.,2.)));float sm=fb(vec2(mx*5.-uTime*.02,y*4.-uTime*.05));a=mix(a,vec3(.62,.50,.66),.55*smoothstep(.10+.35*max(y-.18,0.),0.,abs(mx-.4*max(y-.18,0.)))*smoothstep(.17,.22,y)*smoothstep(.75,.25,y)*smoothstep(.25,.6,sm+.15));a=mix(a,mix(vec3(.46,.33,.52),uSk[0],smoothstep(.13,.0,y)*.7),smoothstep(.003,-.003,y-h0));
+ for(int i=0;i<3;i++){float f=float(i),q=x*(11.+5.*f)+f*17.;float h=.105-.034*f+.050*fb(vec2(q*.32,f+3.))+.012*pow(abs(sin(q*1.7+2.*nq(vec2(q*.7,f)))),6.)*(1.+f);vec3 w=mix(mix(vec3(.50,.40,.60),vec3(.20,.17,.34),f*.5),uSk[0],.50-.18*f);a=mix(a,mix(w,uSk[0],smoothstep(.10,.0,y)*.55),smoothstep(.003,-.003,y-h));}return a;}
+// Страна сладостей: радуга, ватные облака, холмы в глазури
+vec3 candy(vec3 r,vec3 a){float y=r.y/length(r.xz),x=atan(r.x,r.z);float d=acos(clamp(dot(r,normalize(vec3(.12,-.10,1.))),-1.,1.)),k=(d-.56)/.105;if(k>0.&&k<1.&&y>0.){float i=floor(k*5.);vec3 c=i<1.?vec3(.62,.40,1.):i<2.?vec3(.30,.62,1.):i<3.?vec3(1.,.90,.35):i<4.?vec3(1.,.60,.22):vec3(1.,.34,.42);a=mix(a,c,.62*smoothstep(0.,.05,k)*smoothstep(1.,.95,k)*smoothstep(.0,.16,y));}
+ for(int i=0;i<2;i++){float f=float(i);vec2 q=vec2(x*(2.4+f)+uTime*(.006+.004*f)+f*7.,y*(5.6+1.5*f));float n=fb(q),e=fb(q+vec2(-.10,.14)),c=smoothstep(.54,.62,n)*smoothstep(.10,.20,y)*smoothstep(1.1,.6,y);a=mix(a,mix(vec3(.93,.62,.86),vec3(1.,.96,.98),clamp(.6+(n-e)*4.,0.,1.)),c*.9);}
+ for(int i=0;i<3;i++){float f=float(i),q=x*(7.+3.*f)+f*5.;float qw=q+.8*nq(vec2(q*.4,f)),h=.112-.040*f+.052*pow(abs(sin(qw)),.55)*(.55+.7*hs(ivec2(int(floor(qw/3.14159)),i+2)));vec3 w=f<.5?vec3(.86,.62,.98):f<1.5?vec3(1.,.60,.74):vec3(1.,.80,.62);float dr=.020+.010*sin(q*9.);w=mix(w,vec3(1.,.96,.95),smoothstep(.002,-.002,(h-y)-dr));a=mix(a,mix(w,uSk[0],smoothstep(.10,.0,y)*.6),smoothstep(.003,-.003,y-h));}return a;}
+// Море вокруг острова пиратов
+vec3 ocean(vec3 r,vec3 a){float y=r.y/length(r.xz),x=atan(r.x,r.z);vec3 s=normalize(vec3(-.30,.46,1.));float d=dot(r,s);a+=vec3(1.,.86,.60)*(.22*pow(max(d,0.),14.)+.45*pow(max(d,0.),160.));a=mix(a,vec3(1.4,1.3,1.1),smoothstep(.99880,.99905,d));
+ for(int i=0;i<2;i++){float f=float(i);vec2 q=vec2(x*(2.1+.8*f)+uTime*.005*(1.+f)+f*9.,y*(6.+2.*f));float n=fb(q),e=fb(q+vec2(.10,.16)),c=smoothstep(.55,.66,n)*smoothstep(.035,.12,y)*smoothstep(1.,.5,y);a=mix(a,mix(vec3(.70,.80,.93),vec3(1.),clamp(.62+(n-e)*4.,0.,1.)),c*.92);}
+ float h=.012+.040*pow(max(sin(x*3.1+1.2)*.7+.5*sin(x*7.3),0.),1.4)+.006*nq(vec2(x*40.,1.));a=mix(a,mix(vec3(.30,.48,.66),uSk[0],.45),smoothstep(.002,-.002,y-h)*step(.0,y));
+ if(r.y<.004){float k=(uCam.y+.2)/max(-r.y,.0016);vec2 p=uCam.xz+r.xz*k;float n=nq(p*.42+uTime*.35)*.6+nq(p*1.1-uTime*.4)*.4,fr=smoothstep(20.,240.,k);vec3 c=mix(vec3(.012,.115,.345)*(.8+.5*n),mix(uSk[0],vec3(.16,.42,.72),.55),fr*.8);float g=pow(max(dot(normalize(vec3(r.x,-r.y,r.z)),s),0.),22.);c+=vec3(1.,.90,.70)*(smoothstep(.70,.80,n)*(1.-fr)*.35+g*.5*smoothstep(.45,.75,n));a=mix(a,c,smoothstep(.004,-.001,r.y));}return a;}
+// Ночной город: огни до горизонта, луна, прожекторы
+vec3 night(vec3 r,vec3 a){float y=r.y/length(r.xz),x=atan(r.x,r.z);vec2 u=vec2(x,asin(clamp(r.y,-1.,1.)))*46.;float st=hs(ivec2(floor(u)));if(st>.955&&y>.3)a+=vec3(.8,.85,1.)*smoothstep(.28,.05,length(fract(u)-.5))*(st-.94)*14.*(.7+.3*sin(uTime*2.+st*800.));
+ vec3 e=normalize(vec3(.30,.44,1.));float d=dot(r,e);a+=vec3(.55,.50,.95)*.20*pow(max(d,0.),18.);if(d>.990){vec3 q=r-e*d;a=mix(a,vec3(1.,.96,.88)*(.86+.22*nq(q.xy*60.+9.)),smoothstep(.9930,.9936,d));}
+ for(int i=0;i<3;i++){float f=float(i),an=(-.55+.52*f)+.34*sin(uTime*.23+f*2.1),bx=-.62+.60*f;float w=abs((x-bx)-an*y)-.012-.050*y;a+=mix(vec3(.45,.55,1.),vec3(1.,.45,.85),f*.5)*.16*smoothstep(.03,-.03,w)*smoothstep(1.2,.2,y)*step(0.,y);}
+ for(int i=0;i<3;i++){float f=float(i),sc=15.+9.*f,q=x*sc+f*31.,c=floor(q),h0=hs(ivec2(int(c),i+4)),g=fract(q),h=(.235-.060*f)*(.38+.62*h0);float tw=step(.86,h0)*smoothstep(.10,.04,abs(g-.5))*.05;vec3 w=mix(vec3(.105,.055,.200),vec3(.040,.026,.105),f*.5);float in_=smoothstep(.0025,-.0025,y-h-tw);
+  if(in_>0.){vec2 k=vec2(g*5.,y*120.);ivec2 id=ivec2(int(c)*7+int(floor(k.x)),int(floor(k.y))+i*50);vec2 o=abs(fract(k)-.5);float on=step(.60,hs(id))*step(o.x,.30)*step(o.y,.32);float n=hs(id+3);w+=(n<.55?vec3(1.,.66,.28):n<.8?vec3(.45,.72,1.):vec3(1.,.36,.72))*on*(.34+.16*f);w+=(h0<.5?vec3(1.,.20,.66):vec3(.16,.66,1.))*smoothstep(.006,.0,abs(y-h+.004))*.8;w=mix(w,uSk[0]*.9,smoothstep(.09,0.,y)*.55);}a=mix(a,w,in_);}return a;}
+void main(){vec3 r=normalize(vD);r.y-=uHor;vec3 a=sky(r);if(uW==4)a=volcano(r,a);else if(uW==5)a=deep(r,a);else if(uW==6)a=autumn(r,a);else if(uW==7)a=heaven(r,a);else if(uW==8)a=mix(uSk[0],room(r),.92);else if(uW==9)a=valley(r,a);else if(uW==10)a=candy(r,a);else if(uW==11)a=ocean(r,a);else if(uW==12)a=night(r,a);
  if(uW==2){float s=dot(normalize(r),normalize(vec3(.18,.20,1.)));a=mix(a,vec3(1.,.93,.72),smoothstep(.9945,.9955,s));}
  if(uW==3){vec2 u=vec2(atan(r.x,r.z),asin(clamp(r.y,-1.,1.)))*60.;ivec2 i=ivec2(floor(u));float h=hs(i);if(h>.90&&r.y>0.){float q=length(fract(u)-.5);a+=vec3(1.,.95,.85)*smoothstep(.30,.05,q)*(h-.88)*9.*(.75+.25*sin(uTime*2.+h*900.));}
   vec3 e=normalize(vec3(-.20,.40,1.));float s=dot(r,e);if(s>.985){vec3 q=r-e*s;float b=ns(q.xy*34.+vec2(3.,5.))+.4*ns(q.xy*vec2(90.,70.)),sh=smoothstep(-.02,.14,q.x+q.y*.8+.09);vec3 c=mix(vec3(.026,.205,.871),vec3(.92,.90,1.),smoothstep(.62,.78,b));a=mix(a,c*(.25+.95*sh),smoothstep(.9900,.9906,s));}}
@@ -678,7 +808,7 @@ void main(){vec3 w=uO+(fract(aP.xyz+(uMv-uO)/uBox)-vec3(.5,.0,.0))*uBox;float ph
 layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 uQ;uniform vec3 uO;out vec2 vU;out vec3 vW;void main(){vU=aP;vec3 w=vec3(uO.x+uQ.x+aP.x*uQ.z,uO.y,uO.z+aP.y*uQ.w);vW=w;float d=max(w.z-uBend.z,0.);w.xy+=uBend.xy*d*d;gl_Position=uVP*vec4(w,1.);gl_Position.z-=.0008*gl_Position.w;}`;
   // Попутное течение: светлые стрелки бегут вперёд по полосе
   S.flow = S.common + `in vec2 vU;in vec3 vW;out vec4 o;uniform float uLen;
-void main(){GP=vW;vec3 V=vW-uCam;float t=length(V);float z=vU.y*uLen,x=abs(vU.x-.5)*2.;float k=fract((z+x*.95-uTime*9.)/2.1),e=fwidth(z)/2.1;float s=smoothstep(.0,.0+e+.05,k)*smoothstep(.50+e,.42,k);float b=smoothstep(1.,.80,x)*smoothstep(0.,1.6,z)*smoothstep(uLen,uLen-1.6,z);float side=smoothstep(.10,.03,abs(x-.93));vec3 c=mix(vec3(.55,.82,1.),vec3(1.),s);float a=(s*.80+.16+side*.5)*b;vec4 f=fin(c*(.75+.35*s),vec3(0.),V/t,t,.7);o=vec4(f.rgb*a,a);}`;
+void main(){GP=vW;vec3 V=vW-uCam;float t=length(V);float z=vU.y*uLen,x=abs(vU.x-.5)*2.;float k=fract((z+x*.95-uTime*9.)/2.1),e=fwidth(z)/2.1;float s=smoothstep(.0,.0+e+.05,k)*smoothstep(.50+e,.42,k);float b=smoothstep(1.,.80,x)*smoothstep(0.,1.6,z)*smoothstep(uLen,uLen-1.6,z);float side=smoothstep(.10,.03,abs(x-.93));vec3 c=mix(vec3(.55,.82,1.),vec3(1.),s);if(uW==12){vec3 q=mix(vec3(.02,.72,1.),vec3(1.,.06,.62),smoothstep(-.1,1.1,z/uLen+.12*sin(uTime*3.)));c=mix(q*.30,q*.80,s)+side*q*.45;}float a=(s*.80+.16+side*.5)*b;vec4 f=fin(c*(.75+.35*s),vec3(0.),V/t,t,.7);o=vec4(f.rgb*a,a);}`;
   // Полотнище с надписью
   S.banVS = `#version 300 es
 layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 uQ;uniform vec3 uO;out vec2 vU;out vec3 vW;void main(){vU=vec2(aP.x,1.-aP.y);vec3 w=uO+vec3(uQ.x+aP.x*uQ.z,uQ.y+aP.y*uQ.w,0.);vW=w;float d=max(w.z-uBend.z,0.);w.xy+=uBend.xy*d*d;gl_Position=uVP*vec4(w,1.);}`;
@@ -708,19 +838,27 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     { key: norm([-.28, .92, -.24]), kc: [.66, .84, 1.02], au: [.34, .52, .90], ad: [.34, .36, .50], fd: 82, sk: [0x1C58BE, 0x2670D6, 0x3E93F2, 0x86CBFF], se: [.18, .50, 1, 0] },
     { key: norm([.60, .58, -.38]), kc: [1.12, .90, .62], au: [.52, .54, .70], ad: [.50, .33, .20], fd: 74, sk: [0xF9DFBC, 0xF0D2CE, 0xAFBEEA, 0x6E8EDC], se: [.16, .44, .95, 0] },
     { key: norm([.46, .68, -.46]), kc: [1.04, .88, .80], au: [.60, .58, .84], ad: [.84, .60, .66], fd: 175, sk: [0xFFD2B6, 0xFFA9B8, 0xB294EC, 0x5C7CE6], se: [.12, .38, .92, 0] },
-    { key: norm([-.52, .74, -.36]), kc: [1.0, .90, .78], au: [.62, .62, .70], ad: [.52, .38, .28], fd: 340, sk: [0xE4DCF0, 0xD6E0FA, 0xF0ECEA, 0xFFFFFF], se: [.10, .40, .9, 0] }];
+    { key: norm([-.52, .74, -.36]), kc: [1.0, .90, .78], au: [.62, .62, .70], ad: [.52, .38, .28], fd: 340, sk: [0xE4DCF0, 0xD6E0FA, 0xF0ECEA, 0xFFFFFF], se: [.10, .40, .9, 0] },
+    { key: norm([-.56, .60, -.40]), kc: [1.10, .84, .60], au: [.44, .46, .74], ad: [.50, .34, .36], fd: 112, sk: [0xFFD3A0, 0xF7A392, 0x8FA6DA, 0x3560B4], se: [.14, .42, .95, 0] },
+    { key: norm([.44, .76, -.42]), kc: [1.02, .92, .86], au: [.64, .58, .74], ad: [.74, .46, .50], fd: 150, sk: [0xFFD6E4, 0xFFB3D4, 0xC9A4F4, 0x7FB4FF], se: [.12, .38, .92, 0] },
+    { key: norm([-.48, .70, -.44]), kc: [1.14, 1.0, .80], au: [.42, .60, .86], ad: [.52, .44, .34], fd: 205, sk: [0xCFEFFF, 0x9EDCFB, 0x4FB0F2, 0x1F74D8], se: [.10, .38, .95, 0] },
+    { key: norm([.42, .72, -.46]), kc: [.42, .46, .80], au: [.26, .26, .58], ad: [.44, .18, .50], fd: 135, sk: [0x7A2C86, 0x3B1D66, 0x161442, 0x070A22], se: [.14, .42, .95, 0] }];
   for (const w of WORLD) { w.sk = new Float32Array(w.sk ? w.sk.flatMap(lin) : 12); w.se = w.se || [1, 1, 1, 1]; }
   // Цвета листвы, книг, карандашей: выбираются номером предмета
   const LEAF = [0xFFB52E, 0xF5832A, 0xFFCB45, 0xD9442C, 0xFF9A2E, 0xC23A34, 0xFFBE3A, 0xEE6A28].map(lin), PENS = [0xE8402E, 0x2F6BE8, 0xFFB41E, 0x8E4FE0, 0xFF7A2E].map(lin), WOODS = [0xE63C2B, 0x2F6FE6, 0xFFC227, 0x8A50DC, 0xFF8A3C].map(lin);
+  // Леденцы, сахарная вата, неон: зелёного среди них нет
+  const CANDY = [0xF0324B, 0xFF8A1E, 0xFFC92B, 0x8E4FE0, 0x2F7BF0, 0xFF5FA8].map(lin), WOOL = [0xFFB0D8, 0xC9B2FF, 0xA8D4FF, 0xFFD0B0].map(lin), NEON = [0xFF3FA8, 0x2FB8FF, 0xFFC93A, 0xA85CFF, 0xFF7A2E].map(lin), TINT = { 211: CANDY, 213: CANDY, 215: WOOL, 216: [0xB79AF0, 0xFF8FB8, 0x7FB0FF, 0xFFC04A].map(lin), 230: NEON }; GW.PAL = { CANDY, NEON };
   // Точки сияния: [x, y, z, размер, цвет, сила]
-  const GLOW = { lamp: [0, 4, .85, 1.25, [1, .72, .34], .55], torch: [0, 3.05, 0, 1.7, [1, .46, .12], .62], hut_: [-.85, 1.45, -1.9, 1.5, [1, .66, .28], .34], bath: [0, 3.85, 0, .9, [1, .80, .45], .7] };
-  const PAINT = [null, [0x9BE02E, 0x66AD1C, 0xE2F99A], [0x10D07C, 0x067A49, 0x9CF7CB], [0x86A83C, 0x55701F, 0xE6F0B4], [0x3C9E31, 0x216B20, 0x9AD85A], [0x4AD832, 0x1E9A1C, 0xEAF79A], [0x1F7A4E, 0x12502F, 0x6FBF8E]].map(a => a && a.flatMap(lin));
+  const GLOW = { lamp: [0, 4, .85, 1.25, [1, .72, .34], .55], torch: [0, 3.05, 0, 1.7, [1, .46, .12], .62], hut_: [-.85, 1.45, -1.9, 1.5, [1, .66, .28], .34], bath: [0, 3.85, 0, .9, [1, .80, .45], .7], ligh: [0, 9.4, 0, 3.0, [1, .86, .50], .75], gatp: [3.4, 6.1, -.2, 1.0, [1, .74, .34], .6] };
+  const PAINT = [null, [0x9BE02E, 0x66AD1C, 0xE2F99A], [0x10D07C, 0x067A49, 0x9CF7CB], [0x86A83C, 0x55701F, 0xE6F0B4], [0x3C9E31, 0x216B20, 0x9AD85A], [0x4AD832, 0x1E9A1C, 0xEAF79A], [0x1F7A4E, 0x12502F, 0x6FBF8E],
+    [0x7BD321, 0x1F4A2E, 0xE4F98C], [0x169B45, 0x0B5A35, 0xC9F25E], [0xA5D777, 0x4F9A45, 0xF6FBE2], [0x35B56A, 0x1C6B45, 0xD3F26B], [0x2F9E3C, 0x14602B, 0x8FDD55], [0x00B56A, 0x00663F, 0x6FFFC0]].map(a => a && a.flatMap(lin));
   const HOUSE = [0xF26B5B, 0xF6B24A, 0xB79AF0, 0xFFD9C2, 0x7B8FF0, 0xE98BB0].map(lin);
   const MC = S.MAT.map(m => lin(m[0]));
   const HDIM = { h0: [2.1, 3.2], h1: [2.4, 4.2], h2: [2.0, 5.0], h3: [2.5, 3.6], h4: [2.2, 5.6] };
-  // Колёса: [модель, x, радиус, z, полуширина]
-  const W_ = GW.WHEELS = [null, [['w1', .70, .37, .84, .15], ['w1', .70, .37, -.84, .15]], [['w2f', .90, .43, 1.24, .19], ['w2r', .88, .50, -1.24, .25]], [['w3', .82, .50, .92, .20], ['w3', .82, .50, -.92, .20]], [['w4', .80, .44, 1.16, .17], ['w4', .80, .44, -1.16, .17]], [['w5', 1.0, .80, 1.12, .35], ['w5', 1.0, .80, -1.12, .35]], [['w6f', .90, .68, 1.10, .27], ['w6r', .82, .68, -1.02, .38]]];
-  const RIM = [0, 0, 1, 1, 0, 0, 1].map(y => y ? [1, .539, .014] : [.86, .84, .80]);
+  // Колёса: [модель, x, радиус, z, полуширина, масштаб]. У мотоцикла колёса посередине, у экскаватора гусеницы
+  const W_ = GW.WHEELS = [null, [['w1', .70, .37, .84, .15], ['w1', .70, .37, -.84, .15]], [['w2f', .90, .43, 1.24, .19], ['w2r', .88, .50, -1.24, .25]], [['w3', .82, .50, .92, .20], ['w3', .82, .50, -.92, .20]], [['w4', .80, .44, 1.16, .17], ['w4', .80, .44, -1.16, .17]], [['w5', 1.0, .80, 1.12, .35], ['w5', 1.0, .80, -1.12, .35]], [['w6f', .90, .68, 1.10, .27], ['w6r', .82, .68, -1.02, .38]],
+    [['w7f', 0, .42, .92, .085], ['w7r', 0, .42, -.86, .115]], [['w3', .82, .50, 1.32, .20], ['w3', .82, .50, -1.20, .20]], [['w4', .78, .44, 1.10, .17], ['w4', .78, .44, -1.10, .17]], [], [['w4', .80, .46, 1.46, .178, 1.045], ['w4', .80, .46, -.62, .178, 1.045], ['w4', .80, .46, -1.56, .178, 1.045]], [['w2f', .88, .40, 1.32, .177, .93], ['w2r', .86, .44, -1.26, .22, .88]]];
+  const RIM = [0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 2].map(y => [[.86, .84, .80], [1, .539, .014], [.55, .92, .74]][y]);
 
   // Рельеф обочин, совпадает с тем, по которому запечены тени
   function relief(w, per) {
@@ -733,6 +871,10 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       if (w === 4) { const rc = 7.6 + Math.sin(z * T * 2 + s) + .45 * Math.sin(z * T * 5 + s * 2.1), wd = 1.15 + .30 * Math.sin(z * T * 3 + s * 1.7), q = Math.abs((a - rc) / wd), h = ss(3.5, 5.2, a) * (.06 + .55 * nsp(x * .34 + s, z, 44)) + ss(11, 20, a) * 1.44 * nsp(x * .12 + s, z, 16); return mix(h, -.42 * ss(3.5, 4.8, a), 1 - ss(.75, 1.7, q)) + ss(18, 48, a) * 4 * nsp(x * .05 + s, z, 8); }
       if (w === 5) return ss(3.5, 6, a) * (.04 + .60 * nsp(x * .20 + s, z, 26)) + ss(14, 44, a) * 4.5 * nsp(x * .05 + s, z, 8);
       if (w === 6) return ss(3.5, 5.5, a) * (.05 + .45 * nsp(x * .25 + s, z, 36)) + ss(9, 22, a) * 1.6 * nsp(x * .09 + s, z, 12) + ss(20, 46, a) * 3 * nsp(x * .05 + s, z, 8);
+      if (w === 9) return ss(3.5, 5.5, a) * (.05 + .50 * nsp(x * .25 + s, z, 40)) + ss(9, 22, a) * 1.8 * nsp(x * .10 + s, z, 14) + ss(20, 46, a) * 4 * nsp(x * .05 + s, z, 8);
+      if (w === 10) { const q = Math.abs((a - (7.5 + .55 * Math.sin(z * T * 2 + s) + .35 * Math.sin(z * T * 5 + s * 1.7))) / 1.05), h = ss(3.5, 5.2, a) * (.06 + .40 * nsp(x * .30 + s, z, 36)) + ss(12, 22, a) * 2.2 * nsp(x * .11 + s, z, 14); return mix(h, -.36 * ss(3.5, 4.8, a), 1 - ss(.80, 1.7, q)) + ss(20, 46, a) * 3 * nsp(x * .05 + s, z, 8); }
+      if (w === 11) { const sh = 8.6 + 1.3 * Math.sin(z * T * 2 + s * 1.3) + .8 * Math.sin(z * T * 5 + s * 2), h = ss(3.5, 4.8, a) * (.05 + .26 * nsp(x * .30 + s, z, 44)) * (1 - ss(sh - 2.4, sh + .6, a)) - .60 * ss(sh - .9, sh + 1.6, a); return Math.max(h, -.20); }
+      if (w === 12) return .14 * ss(3.60, 3.66, a);
       if (w === 7) return a < 3.68 ? 0 : -.62;
       if (w === 8) return a < 5.33 ? 0 : -.07;
       const f = ss(3.5, 4.6, a); let h = 0;
@@ -788,14 +930,29 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       this.fr++; this.world = 1; this.cam = [0, 0, 0]; this.vp = new Float32Array(16); this.bend = [0, 0, 0]; this.ps = 1; const L = Object.keys(this.P); for (let i = 0; i < L.length; i++) { this.use(L[i]); step(.45 + .4 * (i + 1) / L.length); if (i % 2) await pause(); }
       this.cur = null; this.track(1); step(1); await pause();
     }
-    // Дополнительные трассы лежат в файле tracks.js, он загружается при первом выборе любой из них
+    // Дополнительные трассы лежат в файлах tracks.js и tracks-2.js, файл загружается при первом выборе любой из его трасс
     need(w) {
+      return Promise.all([this.more(), this.land(w)]);
+    }
+    // Файл загружается один раз, даже если его ждут несколько трасс; после ошибки можно запросить снова
+    file(src) { const F = this.F || (this.F = {}); return F[src] || (F[src] = this.fetch(src).catch(e => { delete F[src]; throw e; })); }
+    fetch(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); }); }
+    pack(q) {
+      const gl = this.gl, b = atob(q.bin), a = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); q.bin = '';
+      gl.bindVertexArray(null); const vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, a, gl.STATIC_DRAW);
+      for (const n in q.models) { const m = q.models[n]; this.M[n] = this.vaoOf(vb, ib, m[0], m[1], m[2], m.slice(3, 6), m.slice(6, 9)); this.M[n].raw = m; this.M[n].bin = a; }
+    }
+    // Машины с седьмой по двенадцатую лежат в файле cars.js, он загружается сразу после первого экрана
+    more() {
+      if (this.K.c) return this.K.c;
+      const p = this.K.c = this.file('cars.js').then(async () => { const q = window.GW_PACK.cars; delete window.GW_PACK.cars; for (let i = 7; i <= 12; i++) this.prog('car' + i, S.meshVS, S.car(i)); this.gl.flush(); for (let i = 7; i <= 12; i++) { await new Promise(r => setTimeout(r, 30)); this.use('car' + i); } this.cur = null; this.pack(q); this.full = true; });
+      p.catch(() => { delete this.K.c; }); return p;
+    }
+    land(w) {
       if (w < 4) return Promise.resolve(); if (this.K[w]) return this.K[w];
-      const p = this.K[w] = (GW.more || (GW.more = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'tracks.js'; s.onload = () => { s.remove(); ok(); }; s.onerror = () => { s.remove(); GW.more = null; no(new Error('tracks')); }; document.head.append(s); }))).then(() => new Promise((ok, no) => {
-        const q = window.GW_PACK[w], i = new Image(); i.onload = () => {
-          const gl = this.gl, b = atob(q.bin), a = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) a[k] = b.charCodeAt(k); delete window.GW_PACK[w];
-          gl.bindVertexArray(null); const vb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, a, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, a, gl.STATIC_DRAW);
-          for (const n in q.models) { const m = q.models[n]; this.M[n] = this.vaoOf(vb, ib, m[0], m[1], m[2], m.slice(3, 6), m.slice(6, 9)); this.M[n].raw = m; this.M[n].bin = a; } D.layout[w] = q.layout; gl.activeTexture(gl.TEXTURE0); this.tex('lm' + w, i, { repeat: true, rs: true }); this.cur = null; this.track(w); ok();
+      const p = this.K[w] = this.file(w < 9 ? 'tracks.js' : 'tracks-2.js').then(() => new Promise((ok, no) => {
+        const gl = this.gl, q = window.GW_PACK[w], i = new Image(); i.onload = () => {
+          this.pack(q); delete window.GW_PACK[w]; D.layout[w] = q.layout; gl.activeTexture(gl.TEXTURE0); this.tex('lm' + w, i, { repeat: true, rs: true }); this.cur = null; this.track(w); ok();
         }; i.onerror = no; i.src = q.lm;
       })); p.catch(() => { delete this.K[w]; }); return p;
     }
@@ -834,8 +991,8 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     // Окружение трассы собирается один раз и повторяется вдоль дороги
     track(w) {
       if (this.C[w]) return this.C[w]; const L = D.layout[w], per = L.per, f = relief(w, per), xs = [], zs = [];
-      const h = w === 1 ? [0, 1.2, 2.4, 3.3, 3.5, 3.65, 3.8, 3.95, 4.1, 4.25, 4.4, 4.55, 4.7, 4.9, 5.1, 5.4, 5.8, 6.4, 7.2, 8.4, 10, 12.5, 15, 24, 40] : [0, 1.2, 2.4, 3.3, 3.5]; if (w === 7) h.push(3.62, 3.74); else if (w === 8) h.push(5.3, 5.36, 7, 10, 15, 24, 42, 90); else if (w > 1) { for (let x = 3.9; x < 15; x += w === 3 || w === 4 ? .5 : .8) h.push(x); h.push(15, 18, 23, 30, 42, 70); }
-      for (let i = h.length - 1; i > 0; i--) xs.push(-h[i]); xs.push(...h); const n = w === 1 ? 128 : w === 2 ? 160 : w === 3 ? 300 : w === 4 ? 256 : w > 6 ? 96 : 192; for (let i = 0; i <= n; i++) zs.push(per * i / n);
+      const h = w === 1 ? [0, 1.2, 2.4, 3.3, 3.5, 3.65, 3.8, 3.95, 4.1, 4.25, 4.4, 4.55, 4.7, 4.9, 5.1, 5.4, 5.8, 6.4, 7.2, 8.4, 10, 12.5, 15, 24, 40] : [0, 1.2, 2.4, 3.3, 3.5]; if (w === 7) h.push(3.62, 3.74); else if (w === 8) h.push(5.3, 5.36, 7, 10, 15, 24, 42, 90); else if (w === 12) h.push(3.6, 3.66, 5, 7, 10, 15, 24, 42, 90); else if (w > 1) { for (let x = 3.9; x < 15; x += w === 3 || w === 4 ? .5 : .8) h.push(x); h.push(15, 18, 23, 30, 42, 70); }
+      for (let i = h.length - 1; i > 0; i--) xs.push(-h[i]); xs.push(...h); const n = w === 1 ? 128 : w === 2 ? 160 : w === 3 ? 300 : w === 4 ? 256 : w === 7 || w === 8 || w === 12 ? 96 : 192; for (let i = 0; i <= n; i++) zs.push(per * i / n);
       const c = this.C[w] = { per, ground: this.sheet(xs, zs, f), glow: [] }, P = [], N = [], K = [], I = [];
       const put = (p, n, ao, col, fl) => { P.push(p[0], p[1], p[2]); N.push(n[0] * 127, n[1] * 127, n[2] * 127, ao * 127); K.push(Math.sqrt(col[0]) * 255, Math.sqrt(col[1]) * 255, Math.sqrt(col[2]) * 255, fl); return P.length / 3 - 1; };
       const cut = []; let zb = -1e9;
@@ -849,8 +1006,8 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
             case 20: c3 = HOUSE[col % 6]; break; case 21: case 25: c3 = [.84, .88, .97]; break; case 2: c3 = lin(0x7A2E3A); break; case 13: c3 = lin(0x6B4A3C); break;
             case 22: { const t = ss(-.1, .5, q[1] + .5 * hs(l[0] * 9 | 0, l[1] * 7 | 0) - .2); c3 = lin(0x7FA3E6).map((a, k) => mix(a, [.88, .92, 1][k], t)); break; }
             case 23: c3 = [1, .70, .32]; fl = 1; break; case 24: { const k = ((Math.floor(l[0] / .62 + .5) % 3) + 3) % 3; c3 = k === 0 ? [1, .16, .10] : k === 1 ? [1, .70, .12] : [.25, .55, 1]; fl = 1; break; }
-            case 26: c3 = [1, .195, .01]; break; case 31: c3 = [.023, .015, .051]; fl = 2; break; case 4: c3 = [.022, .018, .03]; break; case 6: c3 = [.871, .032, .013]; fl = 2; break; case 7: c3 = [.86, .83, .80]; fl = 2; break; case 9: c3 = [.52, .52, .58]; fl = 2; break; case 3: c3 = [.03, .05, .16]; fl = 2; break; case 10: c3 = [1, .539, .014]; fl = 2; break; case 40: fl = 3; break; case 61: fl = 4; break;
-            default: if (mt > 127) { const k = S.MAT[mt - 128]; c3 = MC[mt - 128]; fl = k[3]; if (mt === 148) c3 = LEAF[col % 8]; else if (mt === 169) c3 = PENS[col % 5]; else if (mt === 180) c3 = WOODS[col % 5]; else if (mt === 156) { const r = Math.hypot(l[0] * (name === 'logs' ? 0 : 1), 0, l[2]); c3 = r * 9 % 1 < .5 ? c3 : c3.map(x => x * .82); } }
+            case 26: c3 = [1, .195, .01]; break; case 31: c3 = [.023, .015, .051]; fl = 2; break; case 4: c3 = [.022, .018, .03]; break; case 6: c3 = [.871, .032, .013]; fl = 2; break; case 7: c3 = [.86, .83, .80]; fl = 2; break; case 9: c3 = [.52, .52, .58]; fl = 2; break; case 3: c3 = [.03, .05, .16]; fl = 2; break; case 10: c3 = [1, .539, .014]; fl = 2; break; case 40: fl = 3; break; case 61: fl = 4; break; case 50: c3 = Math.abs(l[1] - .42) < .09 || Math.abs(l[1] - .70) < .07 ? [.92, .90, .88] : [1, .144, .007]; break; case 51: c3 = [.023, .015, .051]; break;
+            default: if (mt > 127) { const k = S.MAT[mt - 128]; c3 = MC[mt - 128]; fl = k[3]; if (mt === 148) c3 = LEAF[col % 8]; else if (mt === 169) c3 = PENS[col % 5]; else if (mt === 180) c3 = WOODS[col % 5]; else if (TINT[mt]) { const k = TINT[mt]; c3 = k[col % k.length]; } else if (mt === 156) { const r = Math.hypot(l[0] * (name === 'logs' ? 0 : 1), 0, l[2]); c3 = r * 9 % 1 < .5 ? c3 : c3.map(x => x * .82); } }
           }
           put(tr(l), tn(q), ao, c3, fl);
         }
@@ -885,13 +1042,21 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     static basis(y, p, r) { const cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r); const F = [sy * cp, sp, cy * cp], U = [-sy * sp, cp, -cy * sp], R = [cy, 0, -sy]; return [R[0] * cr + U[0] * sr, R[1] * cr + U[1] * sr, R[2] * cr + U[2] * sr, U[0] * cr - R[0] * sr, U[1] * cr - R[1] * sr, U[2] * cr - R[2] * sr, F[0], F[1], F[2]]; }
     mesh(u, n, R, T, s) { const gl = this.gl, M = this.M[n]; gl.uniform3fv(u.uB0, M.lo); gl.uniform3fv(u.uB1, M.hi); gl.uniformMatrix3fv(u.uR, false, R); gl.uniform3fv(u.uT, T); gl.uniform1f(u.uS, s); this.draw(M); }
     car(id, x, y, z, yaw = 0, pitch = 0, roll = 0, o = {}) {
-      const gl = this.gl, B = Gfx.basis(yaw, pitch, roll), s = o.s || 1, bob = o.bob || 0; let u = this.use('car' + id);
-      gl.uniform3fv(u.uP, PAINT[id]); if (u.uGlow) gl.uniform1f(u.uGlow, o.glow == null ? .5 : o.glow); this.mesh(u, 'car' + id, Gfx.basis(yaw, pitch + (o.dive || 0), roll + (o.lean || 0)), [x, y + bob, z], s);
-      u = this.use('wheel'); gl.uniform3fv(u.uTint, RIM[id]); const V = W_[id];
-      for (let k = 0; k < 2; k++) for (const sx of [1, -1]) {
-        const [n, wx, r, wz, hw] = V[k], st = (k ? 0 : o.steer || 0) + (sx < 0 ? Math.PI : 0), sp = (o.spin || 0) / r * sx, cs = Math.cos(st), ss_ = Math.sin(st), c = Math.cos(sp), q = Math.sin(sp);
+      const gl = this.gl; if (!this.M['car' + id]) return; if (id === 7) roll *= 3.4;   // мотоцикл наклоняется в поворот
+      const B = Gfx.basis(yaw, pitch, roll), s = o.s || 1, bob = o.bob || 0, H = Gfx.basis(yaw, pitch + (o.dive || 0), roll + (o.lean || 0)); let u = this.use('car' + id);
+      const put = (Q, a) => [x + (Q[0] * a[0] + Q[3] * a[1] + Q[6] * a[2]) * s, y + bob + (Q[1] * a[0] + Q[4] * a[1] + Q[7] * a[2]) * s, z + (Q[2] * a[0] + Q[5] * a[1] + Q[8] * a[2]) * s];
+      gl.uniform3fv(u.uP, PAINT[id]); if (u.uGlow) gl.uniform1f(u.uGlow, o.glow == null ? .5 : o.glow); if (u.uX) gl.uniform4f(u.uX, (o.spin || 0) % 240, 0, 0, 0); this.mesh(u, 'car' + id, H, [x, y + bob, z], s);
+      const t = this.time;
+      if (id === 10) { // шея и челюсть экскаватора: act от 0 до 1 — укус преграды
+        const a = o.act || 0, sw = Math.sin(t * 1.7 + x) * .045, n = sw - 1.02 * Math.sin(Math.min(1, a * 1.25) * Math.PI) * (a > 0 ? 1 : 0), e = put(H, [0, 1.5, .5]), N = Gfx.basis(yaw, pitch + (o.dive || 0) + n, roll), c = Math.cos(n), q = Math.sin(n), hy = 1.5 + .88 * c + 1.06 * q, hz = .5 - .88 * q + 1.06 * c, open = a > 0 ? (a < .42 ? .75 : .10 + .30 * Math.abs(Math.sin(a * 22))) : .24 + .08 * Math.sin(t * 2.3 + x);
+        this.mesh(u, 'neck', N, e, s); this.mesh(u, 'jaw', Gfx.basis(yaw, pitch + (o.dive || 0) + n - open, roll), put(H, [0, hy, hz]), s);
+      }
+      if (id === 11) { const a = o.drum == null ? t * 1.1 : o.drum, c = Math.cos(a), q = Math.sin(a), D = Gfx.basis(yaw, pitch + (o.dive || 0) - .15, roll); this.mesh(u, 'drum11', [D[0] * c + D[3] * q, D[1] * c + D[4] * q, D[2] * c + D[5] * q, D[3] * c - D[0] * q, D[4] * c - D[1] * q, D[5] * c - D[2] * q, D[6], D[7], D[8]], put(H, [0, 1.74, -.56]), s); }
+      const V = W_[id]; if (!V.length) return; u = this.use('wheel'); gl.uniform3fv(u.uTint, RIM[id]);
+      for (let k = 0; k < V.length; k++) for (const sx of V[k][1] ? [1, -1] : [1]) {
+        const [n, wx, r, wz, hw, ws] = V[k], st = (k ? 0 : o.steer || 0) + (sx < 0 ? Math.PI : 0), sp = (o.spin || 0) / r * sx, cs = Math.cos(st), ss_ = Math.sin(st), c = Math.cos(sp), q = Math.sin(sp);
         const lx = [cs, 0, -ss_], ly = [ss_ * q, c, cs * q], lz = [ss_ * c, -q, cs * c], m = v => [B[0] * v[0] + B[3] * v[1] + B[6] * v[2], B[1] * v[0] + B[4] * v[1] + B[7] * v[2], B[2] * v[0] + B[5] * v[1] + B[8] * v[2]], p = m([wx * sx * s, r * s, wz * s]);
-        gl.uniform4f(u.uX, r, hw, id === 2 ? 1 : 0, .82); this.mesh(u, n, [...m(lx), ...m(ly), ...m(lz)], [x + p[0], y + p[1], z + p[2]], s);
+        gl.uniform4f(u.uX, r / (ws || 1), hw / (ws || 1), id === 2 ? 1 : 0, .82); this.mesh(u, n, [...m(lx), ...m(ly), ...m(lz)], [x + p[0], y + p[1], z + p[2]], s * (ws || 1));
       }
     }
     prop(n, x, y, z, yaw = 0, s = 1, o = {}) { const gl = this.gl, u = this.use('prop'); gl.uniform4f(u.uX, o.sig ? 1 : 0, o.num || 0, o.h || 0, 0); if (o.sig) gl.uniform3iv(u.uSig, o.sig); if (o.tint) gl.uniform3fv(u.uTint, o.tint); gl.uniform1f(u.uGlow, .4); this.mesh(u, n, Gfx.basis(yaw, o.pitch || 0, o.roll || 0), [x, y, z], s); }
@@ -899,13 +1064,13 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       const gl = this.gl, C = this.track(this.world), u = this.use('ground'); this.bind(0, 'lm' + this.world, u.uLM); this.bind(1, 'noise', u.uNo); gl.uniform1f(u.uPer, C.per); gl.uniform2f(u.uLine, line[0], line[1]); if (u.uGap) gl.uniform2fv(u.uGap, this.gap);
       for (let k = Math.floor((z0 - 14) / C.per); k * C.per < z0 + 250; k++) { const st = C.per / C.rows, a = Math.max(0, Math.floor((z0 - 4 - k * C.per) / st)), b = Math.min(C.rows, Math.ceil((z0 + 250 - k * C.per) / st)); if (b > a) { gl.uniform1f(u.uZ, k * C.per); const q = C.ground.ni / C.rows; this.range(C.ground, a * q, (b - a) * q); } }
     }
-    stat(z0) { const gl = this.gl, C = this.track(this.world), u = this.use('stat'); if (u.uGap) gl.uniform2fv(u.uGap, this.gap); const far = [205, 172, 205, 205, 200, 150, 150, 205, 205][this.world]; for (let k = Math.floor((z0 - 14) / C.per); k * C.per < z0 + far; k++) { gl.uniform1f(u.uZ, k * C.per); for (const p of C.cut) if (p.b + k * C.per + 7 > z0 && p.a + k * C.per - 7 < z0 + far) this.range(C.stat, p.i, p.n); } }
+    stat(z0) { const gl = this.gl, C = this.track(this.world), u = this.use('stat'); if (u.uGap) gl.uniform2fv(u.uGap, this.gap); const far = [205, 172, 205, 205, 200, 150, 150, 205, 205, 190, 205, 230, 190][this.world]; for (let k = Math.floor((z0 - 14) / C.per); k * C.per < z0 + far; k++) { gl.uniform1f(u.uZ, k * C.per); for (const p of C.cut) if (p.b + k * C.per + 7 > z0 && p.a + k * C.per - 7 < z0 + far) this.range(C.stat, p.i, p.n); } }
     sky(hor = 0) { const gl = this.gl, u = this.use('sky'); gl.uniform3fv(u.uCR, this.R); gl.uniform3fv(u.uCU, this.U); gl.uniform3fv(u.uCF, this.F); gl.uniform2fv(u.uTan, this.tan); gl.uniform1f(u.uHor, hor); this.bind(1, 'noise', u.uNo); gl.disable(gl.CULL_FACE); gl.depthMask(false); gl.bindVertexArray(this.M.sky.v); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); gl.enable(gl.CULL_FACE); }
     pad() { const u = this.use('pad'); this.gl.uniform1f(u.uZ, 0); this.draw(this.M.pad); }
     // Тени на дороге: list = [номер машины или 'gate', x, y, z, сила]
     shadows(list) {
       const gl = this.gl, u = this.use('decal'); gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO, gl.SRC_COLOR); gl.depthMask(false);
-      for (const [id, x, y, z, a, yaw, rs] of list) { gl.uniform3f(u.uO, x, y, z); gl.uniform1f(u.uA, a); gl.uniform2f(u.uRo, Math.cos(yaw || 0), Math.sin(yaw || 0)); if (id === 'rad') { this.bind(0, 'rad', u.uTx); { const q = rs || 3.2; gl.uniform4f(u.uQ, -q, -q, q * 2, q * 2); } gl.uniform4f(u.uC, .01, .01, .98, .98); } else if (id === 'gate') { this.bind(0, 'shg', u.uTx); gl.uniform4f(u.uQ, -10, -3, 20, 11.25); gl.uniform4f(u.uC, (this.world - 1) / 8 + .001, .01, 1 / 8 - .002, .98); } else { this.bind(0, 'shc', u.uTx); gl.uniform4f(u.uQ, -4.4, -3.4, 8.8, 8.2); gl.uniform4f(u.uC, (id - 1) / 6 + .001, this.world / 9 + .0006, 1 / 6 - .002, 1 / 9 - .0012); } this.draw(this.M.quad); }
+      for (const [id, x, y, z, a, yaw, rs] of list) { gl.uniform3f(u.uO, x, y, z); gl.uniform1f(u.uA, a); gl.uniform2f(u.uRo, Math.cos(yaw || 0), Math.sin(yaw || 0)); if (id === 'rad') { this.bind(0, 'rad', u.uTx); { const q = rs || 3.2; gl.uniform4f(u.uQ, -q, -q, q * 2, q * 2); } gl.uniform4f(u.uC, .01, .01, .98, .98); } else if (id === 'gate') { this.bind(0, 'shg', u.uTx); gl.uniform4f(u.uQ, -10, -3, 20, 11.25); gl.uniform4f(u.uC, (this.world - 1) / 12 + .0007, .01, 1 / 12 - .0014, .98); } else { this.bind(0, 'shc', u.uTx); gl.uniform4f(u.uQ, -4.4, -3.4, 8.8, 8.2); gl.uniform4f(u.uC, (id - 1) / 12 + .0006, this.world / 13 + .0005, 1 / 12 - .0012, 1 / 13 - .001); } this.draw(this.M.quad); }
       gl.depthMask(true); gl.disable(gl.BLEND);
     }
     wave(x, y, z, amp, scr) { const gl = this.gl, u = this.use('wave'); gl.uniform3f(u.uT, x, y, z); gl.uniform1f(u.uAmp, amp); gl.uniform1f(u.uScr, scr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.draw(this.M.waveg); gl.disable(gl.BLEND); }
@@ -924,17 +1089,22 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
 // Сцены: заставка, гараж, гонка, пьедестал. Камера, частицы, движение кузова
 (function () {
   const GW = window.GW, { cl, mix, ss, hs } = GW.util, X = GW.X, PI = Math.PI;
-  const ORANGE = [1, 138 / 255, 42 / 255], BIG = [1, 1, 1.05, 1.07, 1.16, 1.18, 1.26];
-  const DUST = [null, [.93, .95, 1], [1, .70, .42], [.72, .68, .86], [.46, .40, .46], [.92, .80, .62], [1, .52, .12], [1, .93, .95], [.96, .92, .88]];
+  const ORANGE = [1, 138 / 255, 42 / 255], BIG = [1, 1, 1.05, 1.07, 1.16, 1.18, 1.26, .97, 1.20, 1.22, 1.25, 1.24, 1.03];
+  const DUST = [null, [.93, .95, 1], [1, .70, .42], [.72, .68, .86], [.46, .40, .46], [.92, .80, .62], [1, .52, .12], [1, .93, .95], [.96, .92, .88], [.72, .46, .32], [1, .72, .82], [.94, .80, .56], [.50, .56, .86]];
   // Что летает в воздухе. box: объём вокруг камеры, v: скорость, n: количество, f: размер, разброс, вид, покачивание, c: цвета
   const W3 = [[1, 1, 1], [1, 1, 1], [1, 1, 1]], AIR = [null,
     { box: [26, 13, 34], v: [0, -1.5, -.3], n: 380, f: [.03, .035, 1, 0], c: W3 }, null, null,
     { box: [30, 15, 44], v: [.5, 1.5, -.6], n: 260, f: [.05, .07, 0, .5], c: [[1, .42, .08], [1, .62, .16], [1, .24, .04]] },
     { box: [26, 13, 38], v: [0, 1.2, 0], n: 200, f: [.05, .13, 5, .30], c: [[.86, .95, 1], [.72, .88, 1], [1, 1, 1]] },
     { box: [28, 12, 40], v: [-.9, -1.1, -.5], n: 230, f: [.11, .10, 4, .8], c: [[1, .50, .05], [1, .74, .12], [.88, .20, .05]] },
-    { box: [30, 14, 44], v: [.6, -.35, -.4], n: 90, f: [.07, .07, 4, .9], c: [[1, .62, .76], [1, .80, .86], [1, .92, .94]] }, null];
+    { box: [30, 14, 44], v: [.6, -.35, -.4], n: 90, f: [.07, .07, 4, .9], c: [[1, .62, .76], [1, .80, .86], [1, .92, .94]] }, null,
+    { box: [28, 12, 40], v: [.4, .25, -.3], n: 150, f: [.05, .06, 0, .7], c: [[1, .82, .40], [1, .66, .30], [1, .92, .70]] },
+    { box: [28, 13, 42], v: [.3, -.8, -.3], n: 170, f: [.05, .06, 1, .5], c: [[1, .72, .86], [1, .95, .97], [.80, .74, 1]] },
+    { box: [30, 9, 44], v: [.9, .1, -.5], n: 70, f: [.03, .03, 1, .6], c: [[1, 1, 1], [.86, .95, 1], [1, 1, 1]] },
+    { box: [26, 12, 40], v: [0, -.5, -.2], n: 120, f: [.04, .05, 0, .8], c: [[1, .35, .75], [.35, .70, 1], [1, .75, .35]] }];
   // Предметы новых трасс, которые движутся: положения на отрезке длиной 192 м
   const BALLOONS = [[-14, 5.5, 14, 0xE8402E], [16, 9, 38, 0x2F6BE8], [-20, 11, 66, 0xFFB41E], [12.5, 4.5, 74, 0x8E4FE0], [-12.5, 7, 104, 0xFF7A2E], [21, 12, 112, 0xE8402E], [-23, 6, 140, 0x2F6BE8], [13.5, 7.5, 152, 0xFFB41E], [-15.5, 10, 178, 0x8E4FE0]];
+  const SLOTS = [[1, 12], [2, 7], [3, 9], [5, 10], [4, 8], [6, 11]];
   const FISH = [0xF2506A, 0xFFC227, 0x8A50DC, 0xFF9CC4], TOYS = [0xE63C2B, 0x2F6FE6, 0xFFC227, 0x8A50DC, 0xFF8A3C];
   const L_ = GW.util.lin, wrap = (z, c, back, n) => c - back + ((((z - c + back) % n) + n) % n);
   const tanFor = (a, tall, wide, minx) => a < 1 ? Math.max(tall, minx / a) : mix(tall, wide, cl((a - 1) / .6, 0, 1));
@@ -959,21 +1129,23 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     }
     glow(n, x, y, z, s, c, a) { if (n >= 900) return n; const o = n * 10, B = this.buf; B[o] = x; B[o + 1] = y; B[o + 2] = z; B[o + 3] = s; B[o + 4] = c[0] * a; B[o + 5] = c[1] * a; B[o + 6] = c[2] * a; B[o + 7] = 0; B[o + 8] = 0; B[o + 9] = 0; return n + 1; }
 
-    // --- заставка: шесть машин под зелёными стрелками
+    // --- заставка: шесть машин под зелёными стрелками. Когда загружены остальные машины, они по очереди сменяют друг друга
     title(dt, rect) {
       const g = this.g, t = this.t += dt, a = rect[2] / rect[3], s = Math.sin(t * .35) * .5, wide = a > 1;
       g.begin(0, wide ? [-10 + s, 6.6, -13] : [-6 + s, 9.4, -14.6], wide ? [2.3, .7, 4.6] : [.55 + s * .1, 1.55 + cl((a - .47) * 12, 0, 2.4), 5], wide ? .335 : Math.max(.4663, .2155 / a), { rect, clear: ORANGE, time: t }); g.pad();
-      const L = [[1, -1.55, .2, .10, .2], [2, 1.65, .5, -.06, 0], [3, -1.75, 5, 0, 0], [5, 1.65, 5.2, 0, 0], [4, -1.75, 9.9, 0, 0], [6, 1.75, 10.4, 0, 0]];
-      g.shadows(L.map(l => [l[0], l[1], .012, l[2], 1, PI + l[3]]));
+      if (!this.ts) { this.ts = SLOTS.map(s => s[0]); this.tw = 3.4; this.tn = 0; }
+      let sw = 0; if (g.full) { this.tw -= dt; if (this.tw < 0) { this.tw = 3; this.tn++; } const q = 1 - (this.tw - 2.4) / .6; if (this.tn && q < 1) { sw = Math.sin(q * PI); if (q > .5 && !this.td) { this.td = 1; const i = [1, 0, 3, 2, 4, 5][(this.tn - 1) % 6], s = SLOTS[i]; this.ts[i] = s[this.ts[i] === s[0] ? 1 : 0]; } } else this.td = 0; } const swI = this.tn ? [1, 0, 3, 2, 4, 5][(this.tn - 1) % 6] : -1;
+      const L = [[-1.55, .2, .10, .2], [1.65, .5, -.06, 0], [-1.75, 5, 0, 0], [1.65, 5.2, 0, 0], [-1.75, 9.9, 0, 0], [1.75, 10.4, 0, 0]].map((l, i) => [this.ts[i], ...l]);
+      g.shadows(L.map((l, i) => [l[0], l[1], .012, l[2], i === swI ? 1 - .92 * sw : 1, PI + l[3]]));
       this.hopT = Math.max(0, (this.hopT || 0) - dt);
-      L.forEach((l, i) => { const h = this.hopI === i ? this.hopT : 0, y = Math.abs(Math.sin(h * PI * 2)) * .5 * (h > 0 ? 1 : 0); g.car(l[0], l[1], y, l[2], PI + l[3], 0, 0, { steer: l[4], bob: Math.sin(t * 34 + i * 2) * .006, glow: .18 }); });
+      L.forEach((l, i) => { const h = this.hopI === i ? this.hopT : 0, y = Math.abs(Math.sin(h * PI * 2)) * .5 * (h > 0 ? 1 : 0); const e = i === swI ? sw : 0; g.car(l[0], l[1], y + e * 1.1, l[2], PI + l[3] + e * .5, 0, 0, { steer: l[4], bob: Math.sin(t * 34 + i * 2) * .006, glow: .18, s: 1 - .72 * e * e }); });
       g.prop('gate', 0, -1.43, 14.5, 0, 1, { sig: [1, 1, 1] });
     }
-    poke(i) { this.hopI = i; this.hopT = 1; }
+    poke(i) { this.hopI = i; this.hopT = 1; return this.ts ? this.ts[i] : i + 1; }
 
     // --- гараж: выбранная машина на поворотном круге
     garage(dt, id, rect, ang, jump) {
-      const g = this.g, t = this.t += dt, ty = [0, .82, .56, .92, .95, 1, 1][id], a = rect[2] / rect[3], k = Math.max(1, 1.18 / a);
+      const g = this.g, t = this.t += dt, ty = [0, .82, .56, .92, .95, 1, 1, .98, 1.12, 1.36, 1.26, 1.18, .60][id], fz = [0, 1, 1, 1, 1, 1, 1, .84, 1.02, 1.10, 1.06, 1.03, 1][id], a = rect[2] / rect[3], k = Math.max(1, 1.18 / a) * fz;
       g.begin(0, [0, 2.9 + ty * .3, 9.6 * k], [0, ty, 0], .2447, { rect, clear: ORANGE, time: t });
       const p = ss(0, 1, 1 - jump), y = jump > 0 ? Math.abs(Math.sin(p * PI * 1.5)) * (1 - p) * 1.1 : 0, sc = jump > 0 ? .8 + .2 * p : 1;
       g.shadows([['rad', 0, -.262, 0, .55]]); g.prop('disc', 0, 0, 0, ang, 1); g.shadows([[id, 0, .012, 0, 1 / (1 + y * 1.5), ang]]);
@@ -982,8 +1154,8 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
 
     // --- гонка
     raceStart(r) {
-      this.r = r; this.w = r.T.id; this.g.track(this.w); this.V = r.cars.map(() => ({ yaw: 0, roll: 0, dive: 0, spin: 0, pv: 0, y: 0 })); this.cx = 0; this.cy = 0; this.amp = 0; this.fov = 0; this.shake = 0; this.P.length = 0; this.ph = hs(r.gates.length * 7 + r.me.c, r.obs.length + 3) * 6.28; this.scr = 0; this.red = 0; this.nod = 0; this.start = 0; this.spray = 0;
-      this.marks = (window.GW_DATA.layout[this.w].o || []).filter(o => o[0] === 'vent' || o[0] === 'isl1' || o[0] === 'hut_').map(o => [o[0], o[1], o[2], o[3], o[4], o[5]]);
+      this.r = r; this.w = r.T.id; this.g.track(this.w); this.V = r.cars.map(() => ({ yaw: 0, roll: 0, dive: 0, spin: 0, pv: 0, y: 0, drum: 0 })); this.jet = null; this.cx = 0; this.cy = 0; this.amp = 0; this.fov = 0; this.shake = 0; this.P.length = 0; this.ph = hs(r.gates.length * 7 + r.me.c, r.obs.length + 3) * 6.28; this.scr = 0; this.red = 0; this.nod = 0; this.start = 0; this.spray = 0;
+      this.marks = (window.GW_DATA.layout[this.w].o || []).filter(o => o[0] === 'vent' || o[0] === 'isl1' || o[0] === 'hut_' || o[0] === 'trex').map(o => [o[0], o[1], o[2], o[3], o[4], o[5]]);
       this.holes = r.obs.filter(o => o.kind === 'gap'); this.train = 0; this.tz = 14;
     }
     waveH(x, z) { const t = z - 1.1, a = Math.abs(x), w = 1.15 * this.amp * (t > 0 ? Math.exp(-t * t / 2.89) : Math.exp(-t * t / 21.16)); return w * (1 + 1.35 * ss(1.25, 2.85, a)) * ss(3.7, 3.1, a); }
@@ -999,8 +1171,20 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       else if (n === 'horn') { for (let i = 0; i < 7; i++) this.add({ x: x + (i - 3) * .28, y: 1.6, z: z + 2.4, vx: (i - 3) * 1.4, vy: 1.5, vz: m.v + 9, max: .45, s: .12, c: [1, .85, .3], k: 3, add: 1 }); }
       else if (n === 'finish') this.conf(x, z + 8, 120, m.v * .55);
       else if (n === 'drop') { const lx = X[a.lane]; if (a.fall) { this.puff(lx, .1, a.z, 16, d, 4.5, .34, { a: .7 }); for (let i = 0; i < 18; i++) this.add({ x: lx, y: .4, z: a.z, vx: (Math.random() - .5) * 9, vy: 3 + Math.random() * 6, vz: (Math.random() - .5) * 9, max: .9, s: .07 + Math.random() * .10, c: [1, .42, .06], k: 1, gr: 14, add: 1 }); this.shake = .32; } else this.puff(lx, .1, a.z, 6, d, 2, .22); }
+      else if (n === 'water') this.jet = { t: .42, g: a.g, l: a.l };
+      else if (n === 'doused') { const lx = X[a.l], gz = a.g.z; this.puff(lx, 5.4, gz - .4, 16, [.96, .98, 1], 1.8, .42, { a: .8 }); for (let i = 0; i < 18; i++) { const u = Math.random() * 6.28; this.add({ x: lx + Math.cos(u) * .6, y: 5.75 + Math.sin(u) * .6, z: gz - .5, vx: Math.cos(u) * 3, vy: Math.sin(u) * 3, vz: -1, max: .6, s: .14, c: g, add: 1, k: 3 }); } }
+      else if (n === 'eat') { this.puff(x, .5, z + m.d.len / 2 + .3, 9, d, 2.4, .18, { fz: m.v * .85, a: .55, max: .5 }); for (let i = 0; i < 16; i++) this.add({ x: x + (Math.random() - .5) * .8, y: .5 + Math.random() * .6, z: z + m.d.len / 2 + .2, vx: (Math.random() - .5) * 5, vy: 2.5 + Math.random() * 4, vz: m.v * .95, max: .7, s: .05 + Math.random() * .09, c: i % 3 ? d : [1, .97, .9], k: 1, gr: 13 }); this.kick = .5; }
+      else if (n === 'spring') this.burst(a, m);
+      else if (n === 'flow' && this.w === 12) { for (let i = 0; i < 26; i++) this.add({ x: x + (Math.random() - .5) * 2.6, y: .2 + Math.random() * 1.4, z: z + Math.random() * 3, vx: (Math.random() - .5) * 3, vy: 1 + Math.random() * 2.4, vz: m.v * .75, max: .5 + Math.random() * .4, s: .10 + Math.random() * .14, c: i & 1 ? [1, .25, .72] : [.20, .80, 1], add: 1, k: i % 3 ? 0 : 3, a: .95 }); this.kick = .5; }
       else if (n === 'flow') { for (let i = 0; i < 16; i++) this.add({ x: x + (Math.random() - .5) * 2, y: .2 + Math.random() * 1.6, z: z + 2 + Math.random() * 3, vx: (Math.random() - .5), vy: 1.4 + Math.random(), vz: m.v * .8, max: .9, s: .09 + Math.random() * .10, c: [.85, .95, 1], k: 5 }); this.kick = .5; }
     }
+    // Струя воды из пушки Дракона: от крыши кабины к красному сигналу
+    water(dt, m) {
+      const j = this.jet; if ((j.t -= dt) <= 0) { this.jet = null; return; } const y0 = this.V[0].y + 2.35, z0 = m.z + 2.0, tx = X[j.l] - m.x, ty = 5.6 - y0, tz = j.g.z - z0;
+      for (let i = 0; i < 7; i++) { const T = .24 + Math.random() * .05, k = 9; this.add({ x: m.x + (Math.random() - .5) * .1, y: y0, z: z0 + Math.random() * .8, vx: tx / T + (Math.random() - .5) * 2, vy: ty / T + .5 * k * T + (Math.random() - .5) * 2, vz: tz / T + m.v * .3 + (Math.random() - .5) * 2, gr: k, max: T + .04, s: .09 + Math.random() * .16, c: i % 3 ? [.62, .84, 1] : [1, 1, 1], k: 1, a: .9 }); }
+    }
+    // Мороженое летит к сопернику и держится над ним, пока он ест
+    cone(c, v, m, t, g) { const q = cl((2.6 - c.treat) / .45, 0, 1), y1 = v.y + 2.75 + Math.sin(t * 5 + c.c) * .12, x = mix(m.x, c.x, q), z = mix(m.z, c.z, q); g.prop('icec', x, mix(this.V[0].y + 2.4, y1, q) + Math.sin(q * PI) * 1.6, z, t * 3, .95 * Math.min(1, c.treat * 3, .4 + q)); }
     conf(x, z, n, vz) { const C = [[.94, .25, .16], [1, .76, .12], [1, .97, .93], [.24, .48, 1], [1, .48, .69]]; for (let i = 0; i < n; i++) this.add({ x: x + (Math.random() - .5) * 8, y: 3.5 + Math.random() * 4, z: z + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 5, vy: 2 + Math.random() * 3, vz, max: 2 + Math.random() * 1.6, s: .16, c: C[i % 5], k: 2, ro: Math.random() * 6, vr: 3 + Math.random() * 6, gr: 4.5, drag: 1 }); }
 
     race(dt, rect, count) {
@@ -1008,7 +1192,7 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       this.amp += ((r.wave > 0 ? 1 : 0) - this.amp) * (1 - Math.exp(-dt * (r.wave > 0 ? 6 : 3.6))); if (this.amp < .004) this.amp = 0; this.scr += 0; const A = this.amp, wx = m.x * .75;
       // Движение кузовов
       r.cars.forEach((c, i) => {
-        const v = this.V[i], ac = dt > 0 ? (c.v - v.pv) / dt : 0; v.pv = c.v; v.spin += c.v * dt; const e = 1 - Math.exp(-dt * 12); v.yaw += (cl(c.vx * .024, -.30, .30) - v.yaw) * e; v.roll += (-c.vx * .010 - v.roll) * e; v.dive += (cl(ac * .0034, -.075, .06) - v.dive) * (1 - Math.exp(-dt * 7));
+        const v = this.V[i], ac = dt > 0 ? (c.v - v.pv) / dt : 0; v.pv = c.v; v.spin += c.v * dt; v.drum += dt * (i ? 2.4 : 1.2 + 9 * r.mom); const e = 1 - Math.exp(-dt * 12); v.yaw += (cl(c.vx * .024, -.30, .30) - v.yaw) * e; v.roll += (-c.vx * .010 - v.roll) * e; v.dive += (cl(ac * .0034, -.075, .06) - v.dive) * (1 - Math.exp(-dt * 7));
         const wh = A > 0 && Math.abs(c.z - m.z) < 12 ? (i ? this.waveH(c.x - wx, c.z - m.z) : 1.09 * A + Math.sin(t * 5) * .05 * A) : 0; v.y = c.y + wh + Math.sin(Math.min(1, c.hop) * PI) * .55; v.p = (c.air ? cl(c.vy * .035, -.22, .30) : 0) + (i ? 0 : .13 * A);
       });
       this.trail(dt, m, A, wx);
@@ -1023,8 +1207,8 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       g.ground(cz, [4.6, r.len]);
       const sl = []; r.cars.forEach((c, i) => { if (far(c.z) && !(i && c.z - cz < 3.4 + c.d.len / 2) && !hole(c.z)) sl.push([c.c, c.x + this.V[i].y * (w === 2 ? -.5 : .6), .012 + (A > 0 && Math.abs(c.z - m.z) < 12 ? this.V[i].y - c.y : 0) * (i ? 1 : 0), c.z + this.V[i].y * .4, (i ? 1 : 1 - A) / (1 + this.V[i].y * .55)]); }); for (const e of r.gates) if (e.z > cz - 4 && e.z < cz + 90) sl.push(['gate', 0, .011, e.z, .9]); if (SG) sl.push(['gate', 0, .011, SG, .9]); if (far(r.len)) sl.push(['gate', 0, .011, r.len, .9]); this.fallShadows(sl, cz, r); g.shadows(sl);
       this.obstacles(cz, w, r, t);
-      r.cars.forEach((c, i) => { if (!far(c.z) || (i && c.z - cz < 3.4 + c.d.len / 2)) return; const v = this.V[i]; g.car(c.c, c.x, v.y, c.z, v.yaw, v.p, v.roll, { steer: v.yaw * 1.25, spin: v.spin, dive: v.dive, bob: Math.sin(t * 36 + i) * .005 + (c.soft > 0 && !c.air ? Math.sin(t * 47) * .03 : 0), glow: c.slow > 0 || c.hit > 0 ? 1.6 : .55 }); });
-      let n = this.parts(dt); const G = [[1, .10, .06], [.10, 1, .30], [1, .72, .10]];
+      r.cars.forEach((c, i) => { if (!far(c.z) || (i && c.z - cz < 3.4 + c.d.len / 2)) return; const v = this.V[i]; g.car(c.c, c.x, v.y, c.z, v.yaw, v.p, v.roll, { steer: v.yaw * 1.25, spin: v.spin, dive: v.dive, bob: Math.sin(t * 36 + i) * .005 + (c.soft > 0 && !c.air ? Math.sin(t * 47) * .03 : 0), glow: c.slow > 0 || c.hit > 0 ? 1.6 : .55, act: c.act, drum: v.drum }); if (c.treat > 0) this.cone(c, v, m, t, g); });
+      if (this.jet) this.water(dt, m, bend); let n = this.parts(dt); const G = [[1, .10, .06], [.10, 1, .30], [1, .72, .10]];
       for (const e of r.gates) if (far(e.z)) { let s = e.sig; if (e.state === 1) s = e.sig.map(v => v ? (Math.sin(t * 26) > -.2 ? 2 : 3) : 0); g.prop('gate', 0, 0, e.z, 0, 1, { sig: s }); n = this.sig(n, e.z, s, cz, G, bend); }
       if (SG) { const s = count == null ? [1, 1, 1] : count > 2 ? [0, 0, 0] : [2, 2, 2]; g.prop('gate', 0, 0, SG, 0, 1, { sig: s }); n = this.sig(n, SG, s, cz, G, bend); }
       if (far(r.len)) g.prop('gate', 0, 0, r.len, 0, 1, { sig: [1, 1, 1] });
@@ -1035,7 +1219,13 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     lights(n, w, cz) { const C = this.g.track(w), gl = C.glow; for (let q = Math.floor(cz / C.per); q * C.per < cz + 110; q++) for (const e of gl) { const z = e[2] + q * C.per; if (z > cz + 1 && z < cz + 100) n = this.glow(n, e[0], e[1], z, e[3], e[4], e[5] * ss(100, 40, z - cz)); } return n; }
     air(w, cam, t, wide) { const a = AIR[w]; if (a) this.g.snow([cam[0], -.5, cam[2]], a.v.map(v => v * t), a.box, a.n, a.f, a.c); }
     // Тени падающих камней и катящихся мячей
-    fallShadows(sl, cz, r) { for (const o of r.obs) { if (!o.fall && !o.roll) continue; const d = o.z - r.me.z; if (o.used || d > 60 || o.z < cz) continue; const p = cl((54 - d) / 24, 0, 1); sl.push(['rad', o.fall ? X[o.lane] : mix(o.roll * 9.5, X[o.lane], p), .013, o.z, o.fall ? p : .8, 0, o.fall ? .5 + 1.1 * p : 1.1]); } }
+    fallShadows(sl, cz, r) { for (const o of r.obs) { if (!o.fall && !o.roll) continue; const d = o.z - r.me.z; if (o.used || d > 60 || o.z < cz) continue; const p = cl((54 - d) / 24, 0, 1); sl.push(['rad', o.fall ? X[o.lane] : mix(o.roll * 9.5, X[o.lane], p), .013, o.z, o.fall ? p : .8, 0, o.fall ? .5 + 1.1 * p : this.w === 12 ? 1.5 : 1.1]); } }
+    // Гейзер бурлит перед извержением, батут пружинит под колёсами
+    pad(o, x, dm, w, r, t) {
+      const g = this.g, q = o.at ? r.t - o.at : 9;
+      if (w === 9) { g.prop('geyz', x, .01, o.z, o.r * 6, 1.05); if (dm > -4 && dm < 60 && Math.random() < .55) { const a = Math.random() * 6.28; this.add({ x: x + Math.cos(a) * .2, y: .15, z: o.z + Math.sin(a) * .2, vx: Math.cos(a) * .5, vy: 2.2 + Math.random() * (dm < 26 ? 5 : 2.4), vz: Math.sin(a) * .5, max: .55, s: .08 + Math.random() * .12, grow: .22, c: [.86, .95, 1], k: Math.random() < .5 ? 1 : 0, gr: 7, a: .85 }); } }
+      else { const k = q < 1 ? Math.sin(q * 26) * Math.exp(-q * 5) * .55 : Math.sin(t * 3 + o.z) * .04, C = GW.PAL.CANDY[[0, 5, 3][o.r * 3 | 0]]; g.gl.disable(g.gl.CULL_FACE); g.prop('jell', x, 0, o.z, t * .2, 1.06 * (1 - k * .25), { tint: C }); g.gl.enable(g.gl.CULL_FACE); }
+    }
 
     // --- то, что движется рядом с дорогой новых трасс
     extra(n, w, cz, t, dt, m, r) {
@@ -1055,6 +1245,19 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
         put('zepp', Math.sin(t * .11) * 26, 17 + Math.sin(t * .3), cz + 128, PI / 2 + Math.cos(t * .11) * .5, 1.6, { tint: L_(0xE8402E), h: 1 });
       }
       if (w === 7 || w === 8) for (let i = 0; i < 3; i++) { const s = i & 1 ? 1 : -1, a = t * (.7 + i * .13) + i * 2.1; put('plane', s * (6.2 + i) + Math.sin(a) * 1.6, 5.2 + i * .9 + Math.sin(a * 1.6) * .7, m.z + 17 + i * 8 + Math.sin(a * .6) * 6, Math.cos(a) * .35, 1.15, { roll: -Math.cos(a) * .55, pitch: Math.cos(a * 1.6) * .15, tint: [[1, 1, 1], [1, .85, .35], [.75, .85, 1]][i] }); }
+      if (w === 9) {
+        for (let i = 0; i < 5; i++) { const a = t * (.22 + .05 * i) + i * 1.9, R = 9 + i * 3.2, zc = wrap(i * 41 + 30, cz, 8, P); put('pter', Math.sin(a) * R, 10 + i * 1.6 + Math.sin(t * .8 + i) * .8, zc + Math.cos(a) * R * .7, a + PI / 2 + PI, 1.15 + .25 * (i % 3), { roll: -.38, pitch: Math.sin(t * 1.3 + i) * .08 }); }
+        if (dt > 0) for (const v of this.marks) if (v[0] === 'trex') { const z = wrap(v[3], cz, 6, P), k = v[5]; if (z < cz + 60 && Math.random() < dt * 9) { const c = Math.cos(v[4]), s = Math.sin(v[4]); this.add({ x: v[1] - s * 4.4 * k, y: 6.0 * k, z: z - c * 4.4 * k, vx: -s * 2, vy: .4, vz: -c * 2, max: .8, s: .18, grow: .5, c: [1, .95, .9], a: .35 }); } }
+      }
+      if (w === 10) for (let i = 0; i < 9; i++) { const s = i & 1 ? 1 : -1, a = t * .5 + i * 1.7; put(i % 3 ? 'gumm' : 'dnu2', s * (6.6 + 1.6 * hs(i, 3)), 4.4 + 2.2 * hs(i, 5) + Math.sin(a) * .5, wrap(i * 21 + 12, cz, 6, P), a, 1.0 + .3 * hs(i, 7), { tint: GW.PAL.CANDY[(i * 2 + 1) % 6], roll: Math.sin(a) * .3 }); }
+      if (w === 11) {
+        for (let i = 0; i < 4; i++) { const s = i & 1 ? 1 : -1, a = t * (.6 + i * .11) + i * 2.1; put('parr', s * (5.2 + i * .8) + Math.sin(a) * 1.5, 4.6 + i * .8 + Math.sin(a * 1.6) * .7, m.z + 15 + i * 9 + Math.sin(a * .6) * 6, Math.cos(a) * .35, 1.25, { roll: -Math.cos(a) * .4 + Math.sin(t * 13 + i) * .26 }); }
+      }
+      if (w === 12) {
+        this.tz += (26 + 18 * Math.sin(t * .17) - this.tz) * Math.min(1, dt); { const z = m.z + this.tz; put('mtrn', -6.7, 6.32, z, 0, 1.0, { tint: GW.PAL.NEON[0] }); if (z > cz + 4 && z < cz + 110) n = this.glow(n, -6.7, 7.2, z - 7.3, 2.0, [1, .8, .5], .5); }
+        { const z = wrap(125, cz, 14, P), x = 27, y = 11.4; put('fer1', x, y, z, PI / 2 - .5, 1.25, { tint: GW.PAL.NEON[1] }); const a = t * .22, s = 1.25; if (z > cz + 2 && z < cz + 190) { g.prop('fer0', x, y, z, PI / 2 - .5, s, { roll: a, tint: GW.PAL.NEON[0] }); const cy = Math.cos(PI / 2 - .5), sy = Math.sin(PI / 2 - .5); for (let i = 0; i < 8; i++) { const u = a + i * .7854, q = Math.sin(u) * 6.6 * s, h = Math.cos(u) * 6.6 * s; g.prop('cabn', x + cy * q, y + h - .9, z - sy * q, .4, 1.1, { tint: GW.PAL.NEON[i % 5] }); } } }
+        for (let i = 0; i < 5; i++) { const a = t * .5 + i * 1.3, z = wrap(i * 38 + 20 + t * 3, cz, 6, P), x = Math.sin(a) * 3.4 + (i & 1 ? 3 : -2), y = 9.6 + i * .9 + Math.sin(a * 1.7) * .5; n = this.glow(n, x - .5, y, z, .7, [1, .25, .3], .9); n = this.glow(n, x + .5, y, z, .7, [.35, .75, 1], .9); }
+      }
       if (w === 8) { this.tz += (12 + 15 * Math.sin(t * .21) - this.tz) * Math.min(1, dt); const z = m.z + this.tz, b = Math.abs(Math.sin(t * 14)) * .03; put('tran', -7.6, -.02 + b, z, PI, 1.02); if (dt > 0 && z > cz + 4 && Math.random() < dt * 9) this.add({ x: -7.6, y: 3.1, z: z + 3.4, vx: 0, vy: 1.6, vz: m.v * .8, max: 1.1, s: .22, grow: .8, c: [1, 1, 1], a: .55, drag: .6 }); }
       return n;
     }
@@ -1074,26 +1277,38 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
         if (o.kind === 'gap') { g.prop('edge', 0, 0, o.z + o.len, 0, 1); if (!(this.amp > .25 && dm > -10 && dm < 5)) for (const l of X) g.prop('ramp', l, 0, o.z - .02, 0, 1); continue; }
         if (o.kind === 'flow') { g.flow(x, o.z, o.len); continue; }
         if (this.amp > .25 && !o.used && dm > -10 && dm < 3.2 && o.kind !== 'block') continue; if (o.kind === 'patch') { g.prop('patch', x, 0, o.z, o.r > .5 ? PI : 0, 1); continue; } if (o.kind === 'ramp') { g.prop('ramp', x, 0, o.z + 1.4, 0, 1); continue; }
-        let f = null; if (o.used) { const q = r.t - o.at; if (q > 1.4) continue; const d = o.r > .5 ? 1 : -1, y = Math.max(0, 7.5 * q - 10 * q * q); f = { x: d * 7 * q, y, z: (o.by.v * .75 + 6) * Math.min(q, 1), r: q * 9 * d, s: 1 - ss(1.0, 1.4, q) }; }
+        if (o.kind === 'spring') { this.pad(o, x, dm, w, r, t); continue; }
+        let f = null; if (o.used) { const q = r.t - o.at; if (q > 1.4 || o.eat) continue; const d = o.r > .5 ? 1 : -1, y = Math.max(0, 7.5 * q - 10 * q * q); f = { x: d * 7 * q, y, z: (o.by.v * .75 + 6) * Math.min(q, 1), r: q * 9 * d, s: 1 - ss(1.0, 1.4, q) }; }
         // Камень падает сверху, мяч выкатывается сбоку; оба на месте задолго до машины игрока
-        let ex = 0, ey = 0, sp = 0; if ((o.fall || o.roll) && !o.used) { if (dm > 54) continue; const p = cl((54 - dm) / 24, 0, 1); if (o.fall) { ey = (1 - p * p) * 17; if (p < 1 && Math.random() < .8) this.add({ x: x + (Math.random() - .5) * .5, y: ey + .8, z: o.z, vx: 0, vy: 2, vz: 0, max: .5, s: .30, grow: -.2, c: [1, .45, .08], add: 1, a: .8 }); } else { ex = (o.roll * 9.5 - x) * (1 - p); sp = -(x + ex) / .85; ey = Math.abs(Math.sin(p * PI * 2.5)) * (1 - p) * 1.3; } }
-        const put = (n, dx, dz, s, yaw, e = {}) => { const q = f ? f.s * s : s; if (q > .02) g.prop(n, x + ex + dx + (f ? f.x * (1 + dx * .4) : 0), ey + (e.dy || 0) + (f ? f.y * (1 + dz * .3) : 0), o.z + dz + (f ? f.z : 0), yaw, q, { roll: f ? -f.r : e.roll || 0, pitch: f ? f.r * .6 : 0, tint: e.tint, num: e.num }); };
-        if (o.roll) put('ballz', 0, 0, .85, 0, { dy: .85, roll: sp, tint: L_(TOYS[o.v % 4]), num: 1 });
-        else if (o.fall) { put('rock', 0, 0, 1.45, o.r * 6); }
-        else if (o.v === 1) { put('cone', 0, 0, 1.25, 0); put('cone', -.62, .35, 1.1, .4); put('cone', .62, .35, 1.1, 1); }
+        let ex = 0, ey = 0, sp = 0; if ((o.fall || o.roll) && !o.used) { if (dm > 54) continue; const p = cl((54 - dm) / 24, 0, 1); if (o.fall && w === 11) { const s = o.r < .5 ? -1 : 1; ex = s * 19 * (1 - p); ey = 7.5 * (1 - p) + 26 * p * (1 - p); if (p < 1 && Math.random() < .7) this.add({ x: x + ex, y: ey + .8, z: o.z, vx: s * 2, vy: .6, vz: 0, max: .7, s: .22, grow: .5, c: [.92, .90, .92], a: .55 }); } else if (o.fall) { ey = (1 - p * p) * 17; if (p < 1 && Math.random() < .8) this.add({ x: x + (Math.random() - .5) * .5, y: ey + .8, z: o.z, vx: 0, vy: 2, vz: 0, max: .5, s: .30, grow: -.2, c: [1, .45, .08], add: 1, a: .8 }); } else { ex = (o.roll * 9.5 - x) * (1 - p); sp = -(x + ex) / .85; ey = Math.abs(Math.sin(p * PI * 2.5)) * (1 - p) * 1.3; } }
+        const put = (n, dx, dz, s, yaw, e = {}) => { const q = f ? f.s * s : s; if (q > .02) g.prop(n, x + ex + dx + (f ? f.x * (1 + dx * .4) : 0), ey + (e.dy || 0) + (f ? f.y * (1 + dz * .3) : 0), o.z + dz + (f ? f.z : 0), yaw, q, { roll: f ? -f.r : e.roll || 0, pitch: f ? f.r * .6 : 0, tint: e.tint, num: e.num, h: e.h }); };
+        if (o.roll) { if (w === 9) put('egg_', 0, 0, 1.0, 0, { dy: .80, roll: sp, tint: L_([0x9A3E7A, 0x3A6FC0, 0xD06A2A][o.v % 3]) }); else if (w === 10) put('dnu2', 0, 0, 1.12, 0, { dy: .95, roll: sp, tint: L_([0xFF8FB8, 0x8E5A34, 0xB79AF0][o.v % 3]) }); else if (w === 12) { const d = Math.sign(o.roll); put('taxi', 0, 0, 1.0, (ex ? -d * PI / 2 * cl(Math.abs(ex) / 2.2, 0, 1) : 0) + (f ? 0 : 0)); } else put('ballz', 0, 0, .85, 0, { dy: .85, roll: sp, tint: L_(TOYS[o.v % 4]), num: 1 }); }
+        else if (o.fall) { if (w === 11) put('cbal', 0, 0, 1.25, 0, { dy: .74 }); else put('rock', 0, 0, 1.45, o.r * 6); }
+        else if (o.v === 1 && w < 9) { put('cone', 0, 0, 1.25, 0); put('cone', -.62, .35, 1.1, .4); put('cone', .62, .35, 1.1, 1); }
         else if (w === 1 && o.v === 0) put('snowman', 0, 0, .88, PI + (o.r - .5) * .7);
         else if (w === 5 && o.v === 0) put('crab', Math.sin(t * 2.2 + o.z) * (f ? 0 : .12), 0, 1.12, Math.sin(t * 3 + o.z) * .12);
         else if (w === 6) { if (o.v === 0) put('hay_', 0, 0, .98, (o.r - .5) * .5); else if (o.r > .5) put('logs', 0, 0, .62, (o.r - .75) * .6); else { put('pump', -.38, 0, 1.25, o.r * 9); put('pump', .55, -.25, .92, o.r * 5); } }
         else if (w === 7) { const b = f ? 0 : Math.abs(Math.sin(t * 2.4 + o.z)) * .07; put('cld2', 0, 0, .30, 0, { dy: .10 + b, tint: [.075, .055, .19] }); for (const e of [-.26, .26]) { put('eye_', e, -.78, .17, 0, { dy: .72 + b, tint: [1, 1, 1] }); put('eye_', e * .9, -.92, .085, 0, { dy: .70 + b, tint: [.01, .01, .03] }); } } // сердитая тучка
+        else if (w === 9) { if (o.v === 0) put('nest', 0, 0, 1.0, o.r * 6, { tint: L_(0x9A3E7A) }); else if (o.v === 2) { put('skul', 0, .3, .62, (o.r - .5) * .9); } else { put('bon1', 0, 0, 1.0, .35 + (o.r - .5), {}); put('bon1', .05, -.1, .95, -.8 + o.r, { dy: .42 }); } }
+        else if (w === 10) { const c = GW.PAL.CANDY; if (o.v === 0) { put('gumm', -.42, 0, 1.0, PI * 0 + (o.r - .5) * .7, { tint: c[o.r * 6 | 0] }); put('gumm', .50, .15, .92, (o.r - .5), { tint: c[(o.r * 6 + 2 | 0) % 6] }); } else if (o.v === 1) put('maca', 0, 0, .74, o.r * 6); else { put('dnu2', 0, 0, 1.02, .3 * (o.r - .5), { dy: .86, tint: L_([0xFF8FB8, 0x8E5A34, 0xB79AF0][o.r * 3 | 0]) }); put('mars', -.75, -.5, .72, o.r * 6); } }
+        else if (w === 11) { if (o.v === 0) put('bar3', 0, 0, .92, (o.r - .5) * .6); else if (o.v === 1) put('cra2', Math.sin(t * 2.2 + o.z) * (f ? 0 : .12), 0, 1.12, Math.sin(t * 3 + o.z) * .12); else { put('barl', -.48, 0, 1.0, o.r * 6); put('cbal', .42, -.12, .72, 0, { dy: .44 }); put('cbal', .66, .5, .62, 1, { dy: .38 }); } }
+        else if (w === 12) { if (o.v === 0) put('barr', 0, 0, 1.0, (o.r - .5) * .25, { h: 1 }); else if (o.v === 1) put('taxi', 0, 0, 1.0, (o.r - .5) * .3); else { put('cone', -.55, 0, 1.2, 0); put('cone', .1, -.1, 1.25, .5); put('cone', .72, .1, 1.15, 1); } }
         else if (w === 8) { const c = k => ({ tint: L_(TOYS[(o.v + k + (o.r * 5 | 0)) % 5]) }); put('brk_', -.50, 0, 1.02, .12, c(0)); put('brk_', .50, .05, 1.02, -.18, c(1)); put('brk_', .02, 0, .98, .55, Object.assign(c(2), { dy: .95 })); }
         else { put('rock', 0, 0, 1.22, o.r * 6); if (o.v === 2) put('rock', .72, -.55, .55, o.r * 9); }
       }
     }
 
+    // Гейзер или желейный батут подбросил машину
+    burst(o, m) {
+      const x = X[o.lane]; this.shake = .3;
+      if (this.w === 9) { for (let i = 0; i < 46; i++) { const u = Math.random() * 6.28, r = Math.random() * 1.6; this.add({ x: x + Math.cos(u) * .4, y: .4, z: o.z + Math.sin(u) * .4, vx: Math.cos(u) * r, vy: 6 + Math.random() * 7, vz: m.v * .35 * Math.random() + Math.sin(u) * r, max: .9 + Math.random() * .5, s: .12 + Math.random() * .22, grow: .35, c: i % 3 ? [.80, .92, 1] : [1, 1, 1], k: i % 4 ? 1 : 0, gr: 11, a: .85 }); } }
+      else for (let i = 0; i < 34; i++) { const u = Math.random() * 6.28, r = 2 + Math.random() * 3; this.add({ x: x + Math.cos(u) * .8, y: .3, z: o.z + Math.sin(u) * .8, vx: Math.cos(u) * r, vy: 3 + Math.random() * 5, vz: m.v * .4 + Math.sin(u) * r, max: .8, s: .07 + Math.random() * .12, c: [[1, .36, .62], [1, .72, .85], [1, .95, .97]][i % 3], k: 1, gr: 13 }); }
+    }
+
     // --- пьедестал
     finishStart(w, order, me) { this.w = w; this.g.track(w); this.ord = order; this.fm = me; this.ft = 0; this.P.length = 0; this.amp = 0; this.bits = Array.from({ length: 70 }, (_, i) => [(hs(i, 11) - .5) * 9.5, hs(i, 12) * 9, -6.5 + 8.5 * hs(i, 13), hs(i, 14) * 6, hs(i, 15) * 6, hs(i, 16) * 6, 1 + .35 * hs(i, 18), i % 5]); }
     finish(dt, rect) {
-      const g = this.g, w = this.w, t = this.t += dt, f = this.ft += dt, a = rect[2] / rect[3], Z = [0, 40, 26, 6, 15, 15, 15, 15, 15][w], p = this.ord.indexOf(this.fm), top = p < 3, S3 = [[0, 1.7, 0], [-4.1, 1.15, 1.2], [4.1, .8, 1.2]], mx = top ? S3[p][0] : 0, inn = 1 - Math.exp(-f * 1.6), wide = cl((a - .85) / .5, 0, 1);
+      const g = this.g, w = this.w, t = this.t += dt, f = this.ft += dt, a = rect[2] / rect[3], Z = [0, 40, 26, 6, 15, 15, 15, 15, 15, 15, 15, 15, 15][w], p = this.ord.indexOf(this.fm), top = p < 3, S3 = [[0, 1.7, 0], [-4.1, 1.15, 1.2], [4.1, .8, 1.2]], mx = top ? S3[p][0] : 0, inn = 1 - Math.exp(-f * 1.6), wide = cl((a - .85) / .5, 0, 1);
       const cam = [mx * .8 - .2 + Math.sin(t * .4) * .5, mix(4.5, 3.9, wide), Z - 15.2 - (1 - inn) * 7], at = [mx * .92, top ? mix(3.2, 2.6, wide) : mix(2.7, 2.2, wide), Z + 3];
       g.begin(w, cam, at, tanFor(a, .4245, .34, .196), { rect, time: t }); g.gap.fill(-1e6); g.ground(cam[2], [1e6, 1e6]); if (w === 7) { g.prop('cld3', 0, -4.3, Z + 3, 0, 1.15, { tint: [1, 1, 1] }); g.prop('cld1', 0, -3.9, Z - .5, 0, 1.05, { tint: [1, 1, 1] }); }
       const L = []; this.ord.slice(0, 3).forEach((c, i) => { const s = S3[i]; L.push([c, s[0], s[1], Z + s[2], PI + [.5, -.45, .55][i], i === p]); }); if (!top) L.push([this.fm, 0, 0, Z - 4.4, PI + .5, true]);
@@ -1109,9 +1324,9 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
 </script>
 <script>
 'use strict';
-// Музыка сложена в файлы music-1.bin … music-4.bin. Дорожка отдаётся, как только загружена её часть файла.
+// Музыка сложена в файлы music-1.bin … music-6.bin. Дорожка отдаётся, как только загружена её часть файла.
 (function () {
-  const GW = window.GW, T = {"0":[1,0,1123832],"nA":[1,1123832,1222514],"nBb":[1,1222514,1317852],"nC":[1,1317852,1419878],"nD":[1,1419878,1521904],"nE":[1,1521904,1621840],"nF":[1,1621840,1722612],"nG":[1,1722612,1821712],"pA":[1,1821712,1860208],"pBb":[1,1860208,1898704],"pC":[1,1898704,1937200],"pD":[1,1937200,1975696],"pE":[1,1975696,2014192],"pF":[1,2014192,2052688],"pG":[1,2052688,2091184],"wA":[1,2091184,2186522],"wBb":[1,2186522,2278099],"wC":[1,2278099,2373855],"wD":[1,2373855,2470029],"wE":[1,2470029,2566203],"wF":[1,2566203,2661123],"wG":[1,2661123,2756879],"1":[1,2756879,4018115],"1w":[1,4018115,4900628],"2":[2,0,1156747],"2w":[2,1156747,1960631],"3":[2,1960631,3354047],"3w":[2,3354047,4329451],"4":[3,0,1307734],"4w":[3,1307734,2222795],"5":[3,2222795,3605762],"5w":[3,3605762,4570560],"6":[4,0,1286836],"6w":[4,1286836,2183246],"7":[4,2183246,3540091],"7w":[4,3540091,4482946],"8":[4,4482946,5759333],"8w":[4,5759333,6652817]}, SIZE = {"1":4900628,"2":4329451,"3":4570560,"4":6652817}, run = new Map();
+  const GW = window.GW, T = {"0":[1,0,1123832],"nA":[1,1123832,1222514],"nBb":[1,1222514,1317852],"nC":[1,1317852,1419878],"nD":[1,1419878,1521904],"nE":[1,1521904,1621840],"nF":[1,1621840,1722612],"nG":[1,1722612,1821712],"pA":[1,1821712,1860208],"pBb":[1,1860208,1898704],"pC":[1,1898704,1937200],"pD":[1,1937200,1975696],"pE":[1,1975696,2014192],"pF":[1,2014192,2052688],"pG":[1,2052688,2091184],"wA":[1,2091184,2186522],"wBb":[1,2186522,2278099],"wC":[1,2278099,2373855],"wD":[1,2373855,2470029],"wE":[1,2470029,2566203],"wF":[1,2566203,2661123],"wG":[1,2661123,2756879],"1":[1,2756879,4018115],"1w":[1,4018115,4900628],"2":[2,0,1156747],"2w":[2,1156747,1960631],"3":[2,1960631,3354047],"3w":[2,3354047,4329451],"4":[3,0,1307734],"4w":[3,1307734,2222795],"5":[3,2222795,3605762],"5w":[3,3605762,4570560],"6":[4,0,1286836],"6w":[4,1286836,2183246],"7":[4,2183246,3540091],"7w":[4,3540091,4482946],"8":[4,4482946,5759333],"8w":[4,5759333,6652817],"9":[5,0,1508355],"9w":[5,1508355,2564216],"10":[5,2564216,3823363],"10w":[5,3823363,4698927],"11":[6,0,1414836],"11w":[6,1414836,2404503],"12":[6,2404503,3797919],"12w":[6,3797919,4772957]}, SIZE = {"1":4900628,"2":4329451,"3":4570560,"4":6652817,"5":4698927,"6":4772957}, run = new Map();
   GW.part = n => {
     const [f, a, b] = T[n]; let p = run.get(f);
     const tick = p => { p.q = p.q.filter(w => { if (p.n < w.b) return true; w.ok(p.d.slice(w.a, w.b).buffer); return false; }); };
@@ -1128,10 +1343,11 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
 'use strict';
 // Звуки машины и сигналов синтезируются на лету, музыка записана в файлах music/*.mp3
 (function () {
-  const GW = window.GW, BASEF = [0, 98, 132, 80, 64, 70, 52];
+  const GW = window.GW, BASEF = [0, 98, 132, 80, 64, 70, 52, 156, 60, 90, 46, 56, 118];
   // Длина цикла в секундах, тональность финальных фраз и сдвиг звуков сигналов в лад трассы
   const MENU = 24 * 240 / 108, MUS = { 1: { L: 60, k: 'A', p: 1 }, 2: { L: 32 * 240 / 138, k: 'E', p: .7492 }, 3: { L: 48 * 240 / 174, k: 'D', p: 1.3348 },
-    4: { L: 40 * 240 / 152, k: 'D', p: 1.3348 }, 5: { L: 32 * 240 / 118, k: 'F', p: 1.3348 }, 6: { L: 36 * 240 / 138, k: 'G', p: .8909 }, 7: { L: 36 * 240 / 134, k: 'C', p: 1 }, 8: { L: 32 * 240 / 126, k: 'Bb', p: .8909 } };
+    4: { L: 40 * 240 / 152, k: 'D', p: 1.3348 }, 5: { L: 32 * 240 / 118, k: 'F', p: 1.3348 }, 6: { L: 36 * 240 / 138, k: 'G', p: .8909 }, 7: { L: 36 * 240 / 134, k: 'C', p: 1 }, 8: { L: 32 * 240 / 126, k: 'Bb', p: .8909 },
+    9: { L: 40 * 240 / 132, k: 'C', p: 1.1892 }, 10: { L: 60, k: 'F', p: 1.3348 }, 11: { L: 36 * 240 / 126, k: 'D', p: 1.3348 }, 12: { L: 32 * 240 / 116, k: 'E', p: .7492 } };
   class Sound {
     constructor() { this.on = true; this.c = null; this.e = null; this.pl = null; this.want = null; this.next = null; this.held = false; this.pos = 0; this.tick = 0; this.k = 1; this.buf = new Map(); this.raw = new Map(); }
     unlock() {
@@ -1155,6 +1371,14 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       else if (n === 'green') { const k = [0, 523, 659, 784, 1047][Math.min(4, a)] * P; T(k, 0, .20, 'triangle', .30); T(k * 1.5, .06, .26, 'triangle', .20); T(k * 2, .11, .22, 'sine', .12); }
       else if (n === 'wave') { [523, 659, 784, 1047, 1319].forEach((f, i) => T(f * P, .04 * i, .5, 'triangle', .20)); N(0, 1.1, .36, 500, .6, 3600); }
       else if (n === 'waveEnd') N(0, .6, .16, 2200, .7, 300); else if (n === 'red') { T(196, 0, .28, 'sawtooth', .13, 120); T(147, .10, .3, 'square', .08, 98); N(0, .35, .16, 1500, 3, 700); }
+      else if (n === 'horn' && a === 8) { for (const [f, s] of [[660, 0], [880, .16], [660, .32], [880, .48]]) { T(f, s, .17, 'square', .09); T(f * 2.01, s, .17, 'triangle', .07); } }
+      else if (n === 'horn' && a === 9) [1319, 1047, 1175, 784, 1047].forEach((f, i) => { T(f, i * .11, .30, 'triangle', .20); T(f * 2, i * .11, .16, 'sine', .08); });
+      else if (n === 'horn' && a === 10) { T(150, 0, .62, 'sawtooth', .20, 62); T(97, .02, .60, 'square', .12, 48); N(0, .60, .34, 420, 1.2, 160); }
+      else if (n === 'horn' && a === 7) for (let i = 0; i < 7; i++) T(i % 2 ? 1720 : 1480, i * .055, .05, 'square', .07);
+      else if (n === 'water') N(0, .46, .40, 2600, .5, 5200); else if (n === 'doused') { N(0, .55, .26, 5200, .6, 1600); T(784 * P, .04, .3, 'triangle', .22); T(1175 * P, .12, .34, 'triangle', .18); }
+      else if (n === 'treat') [1047, 1319, 1568, 2093].forEach((f, i) => T(f * P, i * .07, .30, 'triangle', .15)); else if (n === 'bite') { T(130, 0, .26, 'sawtooth', .16, 70); N(0, .22, .18, 380, 1.4, 180); }
+      else if (n === 'eat') { for (let i = 0; i < 3; i++) N(i * .085, .07, .46, 1500 - i * 260, 1.1, 420); T(196, .27, .16, 'triangle', .28, 92); }
+      else if (n === 'spring') { T(170, 0, .16, 'triangle', .34, 620); T(520, .12, .42, 'sine', .22, 1180); N(0, .5, .22, 900, .6, 3400); }
       else if (n === 'horn') { const k = BASEF[a] * 2.6 + 180; for (const s of [0, .17]) { T(k, s, .13, 'square', .11); T(k * 1.26, s, .13, 'square', .10); } }
       else if (n === 'hit') { N(0, .26, .42, 260, .8, 90); T(150, 0, .2, 'triangle', .30, 55); } else if (n === 'drop') { N(0, a.fall ? .42 : .2, a.fall ? .55 : .3, a.fall ? 240 : 500, .7, 80); T(a.fall ? 110 : 240, 0, a.fall ? .34 : .16, 'triangle', .34, a.fall ? 38 : 130); }
       else if (n === 'flow') { N(0, .7, .34, 700, .8, 3200); T(440 * P, 0, .4, 'sine', .14, 880 * P); }
@@ -1212,12 +1436,12 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
   const save = Object.assign({ car: 1, track: 1, stars: {}, wave: {}, snd: 1, help: 0, races: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
   const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* без сохранения */ } };
   const snd = new GW.Sound(); snd.on = !!save.snd;
-  let gfx, scene, scr = 'load', race = null, acc = 0, last = 0, count = 0, endT = 0, ang = .62, jump = 0, drag = null, W = 1, H = 1, busy = false, hintT = 0, shown = {}, slow = 0, frames = 0, order = null, paused = false, waveNo = 0, q = 1, lost = 0;
+  let gfx, scene, scr = 'load', race = null, acc = 0, last = 0, count = 0, endT = 0, ang = .62, jump = 0, drag = null, W = 1, H = 1, busy = false, hintT = 0, shown = {}, slow = 0, frames = 0, order = null, paused = false, waveNo = 0, q = 1, lost = 0, lack = false;
 
   // --- переход между экранами: круг цвета нажатой лампы
   function show(n) {
     scr = n; document.body.dataset.s = n; if (n !== 'race') { snd.stop(); $('#hud').dataset.wave = 0; } if (n === 'title' || n === 'garage' || n === 'track') snd.music('0'); if (n === 'track') snd.prep(save.track);
-    if (n === 'garage') paint(); if (n === 'track') cards(); if (n === 'race') begin(); if (n === 'finish') results(); const h = $(`.scr[data-n="${n}"] h1`); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    if (n === 'garage') { fetchCars(); paint(); } if (n === 'track') { cards(); names(); reveal(); } if (n === 'race') begin(); if (n === 'finish') results(); const h = $(`.scr[data-n="${n}"] h1`); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   function go(n, el, col) {
     if (busy) return; busy = true; snd.unlock(); snd.play('tap'); const w = $('#wipe'), r = el ? el.getBoundingClientRect() : { left: W / 2, top: H / 2, width: 0, height: 0 };
@@ -1229,15 +1453,26 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
 
   // --- гараж
   function paint() {
-    const c = CARS[save.car]; $('#cn').textContent = c.name; $('#ct').textContent = c.type; $('#ck').textContent = c.skill;
+    const c = CARS[save.car]; $('#cn').textContent = c.name; $('#ct').textContent = c.type; $('#ck').textContent = save.car < 7 || gfx.full ? c.skill : lack ? 'Машина не загрузилась. Проверьте связь.' : 'Машина загружается…';
     ['Скорость', 'Манёвр', 'Сила'].forEach((n, i) => { const e = $$('#stats > div')[i]; e.setAttribute('aria-label', `${n}: ${c.stat[i]} из 5`); e.querySelectorAll('i').forEach((l, k) => l.className = k < c.stat[i] ? 'on' : ''); });
     $$('#thumbs button').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === save.car));
   }
-  function pick(n) { if (n === save.car) return; save.car = n; store(); jump = 1; ang = .62; snd.unlock(); snd.play('pick', n); paint(); }
+  // Машины с седьмой по двенадцатую догружаются после первого экрана
+  function fetchCars() { if (gfx.full) return; lack = false; gfx.more().then(() => { if (scr === 'garage') { if (save.car > 6) jump = 1; paint(); } }, () => { lack = true; if (scr === 'garage') paint(); }); }
+  function pick(n) { if (n === save.car) return; if (n > 6) fetchCars(); save.car = n; store(); jump = 1; ang = .62; snd.unlock(); snd.play('pick', n); paint(); }
 
   // --- выбор трассы
   const star = (n, w = 20) => `<svg viewBox="0 0 26 26" width="${w}" height="${w}" aria-hidden="true"><path d="M13 2l3.300 6.900 7.500 1-5.500 5.200 1.400 7.500L13 19l-6.700 3.600 1.400-7.500L2.200 9.900l7.500-1z" fill="${n ? '#FFC92B' : '#574A70'}"/></svg>`;
   function cards() { $$('#cards button').forEach((b, i) => { const n = i + 1, s = save.stars[n] || 0; b.setAttribute('aria-pressed', n === save.track); const e = b.querySelector('.st'); e.setAttribute('aria-label', `Звёзд: ${s} из 3`); e.innerHTML = [0, 1, 2].map(k => star(k < s)).join(''); }); $('#help').setAttribute('aria-checked', !!save.help); $('#lost').hidden = !lost; lost = 0; gfx.need(save.track).catch(() => {}); }
+
+  function reveal(soft) { const b = $$('#cards button')[save.track - 1]; b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: soft && !calm.matches ? 'smooth' : 'auto' }); edges(); }
+  // Край списка тает там, где есть ещё карточки
+  function edges() { const c = $('#cards'), x = c.scrollWidth - c.clientWidth, y = c.scrollHeight - c.clientHeight, m = Math.max(x, y), p = x > y ? c.scrollLeft : c.scrollTop; c.style.setProperty('--ma', m > 3 && p > 3 ? '24px' : '0px'); c.style.setProperty('--mb', m > 3 && p < m - 3 ? '24px' : '0px'); }
+  // Если карточки не помещаются, нижний ряд виден наполовину: понятно, что список прокручивается. Длинное название уменьшается до ширины карточки
+  function names() {
+    const c = $('#cards'); c.style.gridAutoRows = ''; if (c.scrollHeight > c.clientHeight + 2) { const b = c.children, h = b[0].offsetHeight, g = b[2].offsetTop - b[0].offsetTop - h, H_ = c.clientHeight - 12 + g, n = H_ / (h + g), f = n % 1; if (f < .35 || f > .8) c.style.gridAutoRows = Math.max(66, H_ / (Math.floor(n) - (f < .35 ? 1 : 0) + .55) - g) + 'px'; }
+    $$('.nm').forEach(e => { e.style.fontSize = ''; const w = e.parentNode.clientWidth - 14, o = e.offsetWidth; if (w > 30 && o > w) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * (w - 18) / (o - 18) * 10) / 10 + 'px'; });
+  }
 
   // --- гонка
   function begin(seed) {
@@ -1270,7 +1505,7 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
   function hints() {
     if (save.races > 1 || race.done) { if (!race.done) hint(''); return; } const m = race.me, g = race.gates[m.gi], v = Math.max(m.v, 14); if (race.wave > 0) return hint('');
     const o = race.obs.find(o => o.kind === 'block' && !o.used && o.lane === m.lane && o.z > m.z + 3 && o.z - m.z < v * 1.5);
-    if (o && m.c < 5 && (!g || o.z < g.z)) { const s = [m.lane - 1, m.lane + 1].find(l => l >= 0 && l < 3 && !race.obs.some(p => p !== o && p.kind === 'block' && p.lane === l && Math.abs(p.z - o.z) < 5)); return hint('Объезжаем!', s == null ? 0 : s - m.lane); }
+    if (o && !GW.tough(m.d) && (!g || o.z < g.z)) { const s = [m.lane - 1, m.lane + 1].find(l => l >= 0 && l < 3 && !race.obs.some(p => p !== o && p.kind === 'block' && p.lane === l && Math.abs(p.z - o.z) < 5)); return hint('Объезжаем!', s == null ? 0 : s - m.lane); }
     if (g && g.k < 5 && g.z - m.z < v * 3.1) { const s = g.state === 1 ? g.next : g.sig; let d = 0; if (!s[m.lane]) d = Math.sign([m.lane - 1, m.lane + 1, m.lane - 2, m.lane + 2].find(l => l >= 0 && l < 3 && s[l]) - m.lane); const shut = d && race.obs.some(p => p.kind === 'block' && !p.used && p.lane === m.lane + d && p.z > m.z - 3 && p.z - m.z < v * 1.15); return hint(d ? 'Едем под зелёный!' : 'Так держать!', shut ? 0 : d); }
     hint('');
   }
@@ -1288,7 +1523,7 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
   }
 
   // --- кадр
-  function size() { if (!gfx) return; W = innerWidth; H = innerHeight; const m = $('#map'); if (m) mapW = m.clientWidth - 46; gfx.size(W, H, Math.min(devicePixelRatio || 1, 2) * q); if (scr === 'race' && paused && race) scene.race(0, [0, 0, W, H], null); }
+  function size() { if (!gfx) return; W = innerWidth; H = innerHeight; const m = $('#map'); if (m) mapW = m.clientWidth - 46; gfx.size(W, H, Math.min(devicePixelRatio || 1, 2) * q); if (scr === 'race' && paused && race) scene.race(0, [0, 0, W, H], null); if (scr === 'track') { names(); reveal(); } }
   function frame(now) {
     requestAnimationFrame(frame); let dt = Math.min(.05, (now - last) / 1000 || 0); const raw = now - last; last = now; if (document.hidden) return; if (innerWidth !== W || innerHeight !== H) size(); if (GW.hold) return; draw(dt); snd.beat();
     // Если телефону тяжело, картинка становится чуть менее детальной
@@ -1311,14 +1546,14 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
   function build() {
     $('#thumbs').innerHTML = D.thumbs.map((s, i) => `<button type="button" aria-label="${CARS[i + 1].name}, ${CARS[i + 1].type.toLowerCase()}"><img src="${s}" alt=""></button>`).join(''); $$('#thumbs button').forEach((b, i) => b.onclick = () => pick(i + 1));
     $('#stats').innerHTML = ['Скорость', 'Манёвр', 'Сила'].map(n => `<div role="img"><span>${n}</span><p>${'<i></i>'.repeat(5)}</p></div>`).join('');
-    $('#cards').innerHTML = D.cards.map((s, i) => `<button type="button"><img src="${s}" alt=""><span class="nm">${TRACKS[i + 1].name}</span><span class="st" role="img"></span><span class="lp"></span></button>`).join(''); $$('#cards button').forEach((b, i) => b.onclick = () => { save.track = i + 1; store(); snd.unlock(); snd.play('pick'); snd.prep(save.track); cards(); });
+    $('#cards').innerHTML = D.cards.map((s, i) => `<button type="button"><img src="${s}" alt=""><span class="nm">${TRACKS[i + 1].name}</span><span class="st" role="img"></span><span class="lp"></span></button>`).join(''); $$('#cards button').forEach((b, i) => b.onclick = () => { save.track = i + 1; store(); snd.unlock(); snd.play('pick'); snd.prep(save.track); cards(); reveal(true); }); $('#cards').addEventListener('scroll', edges, { passive: true }); if (document.fonts) { document.fonts.ready.then(names); document.fonts.addEventListener('loadingdone', names); }
     $('#help').onclick = () => { save.help = save.help ? 0 : 1; store(); snd.unlock(); snd.play('tap'); cards(); };
-    $('#map').insertAdjacentHTML('beforeend', '<b class="me"></b>' + '<b></b>'.repeat(5)); $('#prev').onclick = () => pick(save.car === 1 ? 6 : save.car - 1); $('#next').onclick = () => pick(save.car === 6 ? 1 : save.car + 1);
+    $('#map').insertAdjacentHTML('beforeend', '<b class="me"></b>' + '<b></b>'.repeat(5)); $('#prev').onclick = () => pick(save.car === 1 ? CARS.length - 1 : save.car - 1); $('#next').onclick = () => pick(save.car === CARS.length - 1 ? 1 : save.car + 1);
     const S = () => $$('.snd').forEach(b => { b.setAttribute('aria-pressed', !!save.snd); }); S(); $$('.snd').forEach(b => b.onclick = () => { save.snd = save.snd ? 0 : 1; store(); snd.unlock(); snd.set(!!save.snd); snd.play('tap'); S(); });
     $('[data-n=finish] .g').addEventListener('click', () => { const n = save.track % (TRACKS.length - 1) + 1; if (!save.stars[n]) { save.track = n; store(); } }); $$('[data-go]').forEach(b => b.onclick = () => { if (b.dataset.go === 'race' || !paused) go(b.dataset.go, b.querySelector('u') || b, b.dataset.c); });
     $('#bp').onclick = () => pause(true); $('#rs').onclick = () => { snd.play('tap'); pause(false); }; $('#ag').onclick = () => { paused = false; $('#pause').hidden = true; snd.music(null); snd.hush(false); go('race', $('#ag u'), '#FFC92B'); }; $('#ex').onclick = () => { snd.music(null); snd.hush(false); go('garage', $('#ex u'), '#F0402A'); setTimeout(() => { paused = false; $('#pause').hidden = true; }, calm.matches ? 0 : 300); };
     const tap = (e, f) => { const h = v => { v.preventDefault(); snd.unlock(); f(); }; $(e).addEventListener('pointerdown', h); $(e).addEventListener('keydown', v => { if (v.key === 'Enter') h(v); }); }; tap('#pl_', () => steer(-1)); tap('#pr_', () => steer(1)); tap('#hn', horn);
-    $('#cv').addEventListener('pointerdown', e => { snd.unlock(); if (scr === 'race') steer(e.clientX < W / 2 ? -1 : 1); else if (scr === 'title') { scene.poke(Math.random() * 6 | 0); snd.play('horn', 1 + (Math.random() * 6 | 0)); } });
+    $('#cv').addEventListener('pointerdown', e => { snd.unlock(); if (scr === 'race') steer(e.clientX < W / 2 ? -1 : 1); else if (scr === 'title') snd.play('horn', scene.poke(Math.random() * 6 | 0)); });
     const st = $('#stage'); st.addEventListener('pointerdown', e => { drag = [e.clientX, ang]; try { st.setPointerCapture(e.pointerId); } catch (x) { /* не критично */ } }); st.addEventListener('pointermove', e => { if (drag) ang = drag[1] + (e.clientX - drag[0]) * .012; }); for (const n of ['pointerup', 'pointercancel']) st.addEventListener(n, () => drag = null);
     addEventListener('keydown', e => { if (e.repeat && scr === 'race') return; const k = e.key; if (scr === 'race') { if (paused) { if (k === 'Escape') pause(false); return; } if (k === 'ArrowLeft' || k === 'a' || k === 'ф') steer(-1); else if (k === 'ArrowRight' || k === 'd' || k === 'в') steer(1); else if (k === ' ' || k === 'ArrowUp') { e.preventDefault(); horn(); } else if (k === 'Escape' || k === 'p' || k === 'з') pause(true); } else if (scr === 'garage') { if (k === 'ArrowLeft') $('#prev').click(); else if (k === 'ArrowRight') $('#next').click(); } });
     addEventListener('resize', size); document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); if (snd.c) snd.c.suspend().catch(() => {}); } else if (snd.c) snd.c.resume().catch(() => {}); last = performance.now(); }); document.addEventListener('contextmenu', e => e.preventDefault()); document.addEventListener('gesturestart', e => e.preventDefault()); $('#cv').addEventListener('webglcontextlost', e => { e.preventDefault(); location.reload(); });
@@ -1327,7 +1562,7 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
     build(); const bar = $('#bar');
     try { gfx = new GW.Gfx($('#cv')); } catch (e) { document.body.dataset.s = 'fail'; return; }
     size(); try { await gfx.load(p => bar.style.transform = `scaleX(${p})`); } catch (e) { console.error(e); document.body.dataset.s = 'fail'; $('#why').textContent = String(e.message || e).slice(0, 300); return; }
-    scene = new GW.Scene(gfx); last = performance.now(); snd.pre('0'); show('title'); size(); requestAnimationFrame(frame); GW.ready = true;
+    scene = new GW.Scene(gfx); last = performance.now(); snd.pre('0'); show('title'); size(); requestAnimationFrame(frame); GW.ready = true; setTimeout(fetchCars, 900);
   }
   GW.app = { snd, save, show, begin, draw, hud, events, size, get race() { return race; }, get scene() { return scene; }, get gfx() { return gfx; }, get scr() { return scr; }, go: v => { if (race) { race.go = v; count = 0; $('#count').hidden = true; } }, steer, horn, pause, pick };
   boot();
@@ -1375,7 +1610,7 @@ layout(location=0) in vec2 aP;uniform mat4 uVP;uniform vec3 uBend;uniform vec4 u
       const quiet = cur && cur.v !== v.v, had = !todo.length; let got = all - sum(todo), bad = null; const tell = () => { if (!quiet) show('Игра сохраняется: ' + pc(got / all), got / all); }; if (!had) tell();
       const work = async () => { while (todo.length && !bad) { const [path, [h, n]] = todo.shift(); try { await c.put(file(h), await take(path, h, !cur)); got += n; miss = 0; tell(); } catch (e) { bad = bad || e; } } }; await Promise.all([work(), work(), work()]);
       if (bad) {
-        const full = bad.name === 'QuotaExceededError'; console.warn('Сохранение прервано:', bad.message || bad); if (!quiet) show(full ? 'Не хватает места. Освободите 30 МБ и откройте игру снова.' : `Сохранено ${pc(got / all)}. Сохранение продолжится, когда появится интернет.`, got / all);
+        const full = bad.name === 'QuotaExceededError'; console.warn('Сохранение прервано:', bad.message || bad); if (!quiet) show(full ? 'Не хватает места. Освободите 40 МБ и откройте игру снова.' : `Сохранено ${pc(got / all)}. Сохранение продолжится, когда появится интернет.`, got / all);
         if (full) return; if (++miss > 2 || !N.onLine) await back(); else await nap(1500 * miss); continue;
       }
       await N.serviceWorker.ready; if (!cur || cur.v !== v.v) await c.put(note(cur ? 'next' : 'current'), new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } }));
